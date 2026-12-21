@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>FlightPulse® Preflight — Editorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Inter+Tight:wght@300;400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+
+:root{
+  --paper:#F4F2EE; --panel:#FBFAF8; --ink:#111111; --ink-2:#4A4A47; --ink-3:#8A8984;
+  --rule:#DDD9D2; --frame:#EDEAE4;
+  --sans:"Inter","Helvetica Neue",Arial,sans-serif;
+  --display:"Inter Tight","Inter","Helvetica Neue",Arial,sans-serif;
+  --serif:"Source Serif 4",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#121211; --panel:#1A1A18; --ink:#F2F0EB; --ink-2:#B9B6AF; --ink-3:#85827B; --rule:#2E2D2A; --frame:#1F1E1C;
+}}
+:root[data-theme="dark"]{--paper:#121211; --panel:#1A1A18; --ink:#F2F0EB; --ink-2:#B9B6AF; --ink-3:#85827B; --rule:#2E2D2A; --frame:#1F1E1C}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.xbar{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 16px;background:var(--ink);color:var(--paper);font:12px/1.4 var(--mono);letter-spacing:.04em}
+.xbar a{color:var(--paper);opacity:.75}
+.label{font:500 11.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+
+/* nav */
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+nav .name{font:600 clamp(23px,2.6vw,32px)/1.1 var(--sans);letter-spacing:-.01em;text-decoration:none}
+nav .links{display:flex;gap:22px;align-items:center;font:400 14px var(--sans)}
+nav .links a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 14.5px var(--sans);padding:10px 16px;border-radius:4px;text-decoration:none;border:1px solid var(--ink)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.line{background:transparent}
+@media (max-width:720px){nav .links a:not(.btn){display:none}}
+
+/* framed sections */
+.frame{position:relative;background:var(--panel);margin:0;padding:clamp(48px,8vw,104px) 0;border-top:1px solid var(--rule)}
+.sechead{display:flex;justify-content:space-between;margin-bottom:clamp(28px,5vw,56px)}
+
+h1,h2,h3{font-family:var(--sans);font-weight:400;letter-spacing:-.035em;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,8.6vw,112px);line-height:.98;font-weight:300}
+h1 .g,h2 .g{color:var(--ink-3)}
+h2{font-size:clamp(34px,4.6vw,58px);line-height:1.02;font-weight:300}
+h1,h2{font-family:var(--display)}
+h3{font-size:clamp(22px,2.2vw,28px);line-height:1.15;letter-spacing:0}
+p{margin:0 0 1em;max-width:62ch}
+.lede{font-size:clamp(18px,1.4vw,21px);color:var(--ink-2)}
+
+
+/* case study (Editorial) */
+:root{--card:var(--panel);--rose:#A8322D}
+.hero{padding:clamp(48px,9vw,110px) 0 clamp(40px,6vw,72px);border-bottom:1px solid var(--rule)}
+.kicker{display:block;font:500 11.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin-bottom:22px}
+.hero h1{font-size:clamp(40px,6.6vw,88px);line-height:1;max-width:15ch}
+.hero .sub{font-size:clamp(19px,1.7vw,23px);line-height:1.45;color:var(--ink-2);max-width:44ch;margin:28px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:40px;padding-top:18px;border-top:1px solid var(--rule);font:12.5px/1.5 var(--mono);color:var(--ink-3)}
+.meta b{color:var(--ink);font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid var(--ink);margin-top:36px}
+.stat{padding:18px 20px 20px 0;border-right:1px solid var(--rule)}
+.stat+.stat{padding-left:20px}
+.stat:last-child{border-right:0}
+.stat .v{display:block;font:300 clamp(30px,3.4vw,44px)/1 var(--display);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.stat .k{display:block;margin-top:10px;font:13px/1.4 var(--sans);color:var(--ink-2)}
+@media (max-width:620px){.stat{border-right:0;border-bottom:1px solid var(--rule);padding-left:0!important}}
+
+section{padding:clamp(56px,9vw,112px) 0;border-top:1px solid var(--rule)}
+section:nth-of-type(even){background:var(--panel)}
+section h2{max-width:20ch;margin-bottom:28px}
+h3{font-size:clamp(20px,1.9vw,24px);margin-bottom:10px}
+.lede{font-size:clamp(19px,1.6vw,22px);line-height:1.5;color:var(--ink);max-width:56ch}
+strong{font-weight:600}
+
+.note{border-left:2px solid var(--ink);background:var(--frame);padding:20px 24px;margin:24px 0 0;max-width:68ch}
+.note.amber{border-left-color:var(--ink-3)}
+.note .lbl{display:block;font:500 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
+.note p{max-width:none}.note p:last-child{margin-bottom:0}
+
+.pull{margin:48px 0 24px;padding:0}
+.pull p{max-width:20ch!important;font:300 clamp(28px,3.4vw,44px)/1.12 var(--display);letter-spacing:-.03em;max-width:none;margin:0}
+.pull cite{display:block;margin-top:16px;font:500 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:var(--ink-3)}
+
+.cols{display:grid;gap:clamp(24px,4vw,48px);margin-top:28px}
+.cols.two{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.cols.three{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.cols p{font-size:16px;color:var(--ink-2)}
+.day{display:block;font:500 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
+
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:28px}
+.cell{background:var(--paper);padding:22px 24px}
+section:nth-of-type(even) .cell{background:var(--panel)}
+.cell .who{display:block;font:500 20px/1.2 var(--sans)}
+.cell .role{display:block;font:500 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:6px 0 10px}
+.cell h3{font-size:18px}
+.cell p{margin:0;font-size:15.5px;color:var(--ink-2);max-width:none}
+
+ol.steps,ol.timeline{list-style:none;padding:0;margin:28px 0 0;border-top:1px solid var(--ink)}
+ol.steps li,ol.timeline li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--rule)}
+ol.timeline li{grid-template-columns:minmax(0,180px) minmax(0,1fr)}
+@media (max-width:620px){ol.timeline li{grid-template-columns:1fr;gap:4px}}
+ol.steps .n,ol.timeline .when{font:500 12px/1.6 var(--mono);color:var(--ink-3);padding-top:3px}
+ol.steps .b b,ol.timeline .b b{display:block;font:500 18px/1.3 var(--sans);margin-bottom:4px}
+ol.steps .b span,ol.timeline .b span{display:block;color:var(--ink-2);font-size:16px}
+
+.figs{display:grid;gap:20px;margin-top:28px}
+.fig{margin:28px 0 0}.figs .fig{margin:0}
+.fig a{display:block;background:var(--frame);padding:clamp(14px,2.4vw,28px);border-radius:2px}
+.fig img{width:100%;height:auto;display:block;box-shadow:0 14px 36px -22px rgba(0,0,0,.35)}
+.fig figcaption{font:13px/1.5 var(--sans);color:var(--ink-3);margin-top:10px;max-width:none}
+
+section:has(#gate-wrap[style*="none"]){display:none}
+#gate-wrap .note{max-width:none}
+#gate-wrap input{font-family:var(--sans)!important;border-radius:4px!important}
+#gate-wrap button{font-family:var(--sans)!important;border-radius:4px!important}
+
+.foot{border-top:1px solid var(--rule);padding:clamp(48px,7vw,88px) 0 48px}
+.foot h2{max-width:16ch}
+.foot .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.foot small{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:56px;font:12px var(--mono);color:var(--ink-3)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+</style>
+</head>
+<body>
+<div class="xbar"><span>Design exploration · A · Editorial · Case study</span><a href="index.html">All options</a><a href="../index.html">Current site</a></div>
+
+<div class="wrap">
+<nav><a class="name" href="a-editorial.html">Scherry Sweeney</a>
+  <div class="links"><a href="a-editorial.html#work">Work</a><a href="a-editorial.html#about">About</a><a href="a-editorial.html#experience">Experience</a><a class="btn solid" href="mailto:scherry.sweeney@gmail.com">Get in touch</a></div>
+</nav>
+</div>
+<header class="hero"><div class="wrap">
+  <span class="kicker">Design case study · FlightPulse® Preflight</span>
+  <h1><span class="g">Putting data in the hands of pilots</span> before they leave the gate</h1>
+  <p class="sub">Designing for a cockpit thirty minutes from departure, for people who
+  did not want another app.</p>
+  <div class="meta">
+    <span><b>UX Lead · Research, Interaction &amp; Visual Design</b> · Scherry Sweeney</span>
+    <span>GE Aviation (now GE Aerospace)</span>
+    <span>iPad · Electronic Flight Bag</span>
+    <span>June 2019 → March 2020 beta</span>
+  </div>
+
+  <div class="stats">
+    <div class="stat g"><span class="v">5.71MM kg</span><span class="k">CO₂ emissions avoided in year one by Qantas pilots</span></div>
+    <div class="stat g"><span class="v">1.88MM kg</span><span class="k">fuel saved in the first year after adoption</span></div>
+    <div class="stat"><span class="v">6,000+</span><span class="k">pilots using FlightPulse® and trusting it with their data</span></div>
+    <div class="stat"><span class="v">&lt;3 min</span><span class="k">to get in and out — designed to fit inside a pilot's brief</span></div>
+  </div>
+</div></header>
+
+<section><div class="wrap">
+  <span class="kicker">01 · The problem</span>
+  <h2>Pilots were flying blind on their own data</h2>
+  <p class="lede">Commercial pilots make dozens of high-stakes decisions in the 60–90 minutes
+  before departure — fuel loads, routing, threat awareness, holding estimates. The data they
+  needed most was scattered across disconnected systems, buried in PDFs, or simply unavailable.</p>
+
+  <p>Qantas and GE partnered to change that. The goal: a module for the Electronic Flight Bag
+  that gave pilots access to their airline's historical data lake — aggregate flight metrics,
+  safety events, fuel patterns, holding data — surfaced at exactly the right moment in
+  preflight planning.</p>
+
+  <p>The challenge wasn't making the data available. It was making it <em>trustworthy,
+  scannable and actionable</em> under real conditions: a dark cockpit, limited time, high
+  cognitive load, and strong scepticism toward yet another app.</p>
+
+  <div class="note">
+    <span class="lbl">My role</span>
+    <p>I was the UX lead on FlightPulse Preflight, responsible for the full design effort
+    from first research session to final handoff, and managed a UX designer and a UX
+    researcher on the project. I led all of the research, ran both design thinking
+    workshops, and owned the entire design phase — from journey maps and wireframes through
+    to the final look and feel and interaction specs.</p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">The ask</span>
+    <p>Design an iPad app for the Electronic Flight Bag that gives commercial airline pilots
+    access to their airline's aggregate historical flight data for pre-departure planning —
+    helping them make better fuel decisions and surface safety risks before they become
+    problems.</p>
+  </div>
+
+  <div class="note amber">
+    <span class="lbl">The constraint</span>
+    <p>Pilots were already overwhelmed. Too many apps, too many data sources, too little
+    time. FlightPulse Preflight had to earn its place on the EFB or it would be ignored
+    entirely.</p>
+  </div>
+
+  <blockquote class="pull">
+    <p>"I don't want or need another app. I have too many already."</p>
+    <cite>Qantas pilot · initial research session</cite>
+  </blockquote>
+
+  <div class="stats" style="margin-top:2.6rem">
+    <div class="stat g"><span class="v">15</span><span class="k">pilot interviews</span></div>
+    <div class="stat"><span class="v">125</span><span class="k">pilots surveyed</span></div>
+    <div class="stat"><span class="v">50</span><span class="k">tasks mapped across 7 flight stages</span></div>
+    <div class="stat g"><span class="v">25 → 5</span><span class="k">ideas narrowed to shipped features</span></div>
+    <div class="stat"><span class="v">19</span><span class="k">person cross-company team, GE &amp; Qantas</span></div>
+  </div>
+
+  <p class="lede" style="margin-top:2.2rem">The rest of this case study covers how that
+  research was run and what it changed: the journey map and personas, the two design
+  thinking workshops, the four principles pilots gave us, the round of validation that sent
+  the MVP back to the drawing board, and the feature-by-feature findings behind what shipped
+  and what was cut.</p>
+</div></section>
+
+<section><div class="wrap" id="gate-wrap">
+  <div class="note" style="max-width:none">
+    <span class="lbl">Full case study — password protected</span>
+    <p style="margin-bottom:1rem">The detailed research, design process, validation findings
+    and screens are gated: this work involved airline operational data and cockpit interfaces
+    designed with Qantas and GE Aviation. If you have the password, enter it below —
+    otherwise, get in touch and I'll share it.</p>
+    <form id="gate-form" autocomplete="off" style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
+      <input type="password" id="gate-password" placeholder="Password" style="font:inherit;padding:.55rem .8rem;border:1px solid var(--ink-3);border-radius:6px;min-width:220px;background:var(--card);color:inherit">
+      <button type="submit" style="font:inherit;padding:.55rem 1.1rem;border:1px solid var(--ink);border-radius:6px;background:var(--ink);color:var(--paper);cursor:pointer">Unlock</button>
+    </form>
+    <p id="gate-error" style="display:none;color:var(--rose);margin:.6rem 0 0">That password didn't match — try again.</p>
+  </div>
+</div></section>
+
+<div id="gated-content" style="display:none">
+
+<section><div class="wrap">
+  <span class="kicker">02 · Research</span>
+  <h2>Understanding fifty steps inside a cockpit we'd never flown</h2>
+  <p class="lede">I led all generative and evaluative research for the project, working with
+  Qantas pilot SMEs and interviewing pilots across multiple airlines. The findings forced us
+  to rethink our initial assumptions.</p>
+
+  <div class="stats">
+    <div class="stat"><span class="v">19</span><span class="k">distinct steps identified in a successful preflight</span></div>
+    <div class="stat g"><span class="v">88</span><span class="k">outcome statements mapped to minimise time per step</span></div>
+    <div class="stat g"><span class="v">25+</span><span class="k">underserved needs surfaced by the importance &amp; satisfaction survey</span></div>
+  </div>
+
+  <h3 style="margin-top:2.6rem">The journey map</h3>
+  <p>I mapped the full pilot-in-command journey — from signing on for duty through
+  post-flight shutdown — across 50 tasks, 7 flight stages, and environmental factors
+  including noise, workspace constraints and light conditions.</p>
+  <p>This wasn't a typical journey map. The goal was to identify exactly where in the
+  preflight sequence data could <strong>change a decision</strong> — and where it would be
+  irrelevant, ignored, or actively harmful to surface.</p>
+
+  <h3 style="margin-top:2.2rem">Two pilots, two relationships to data</h3>
+  <div class="cells">
+    <div class="cell">
+      <span class="who">John</span>
+      <span class="role">Long haul</span>
+      <p>Flies Sydney/LA and Sydney/Guangzhou. Starts planning two to three days out.
+      Highly data-motivated — wants to make the right fuel decisions to reduce operational
+      cost. The fleet is his family.</p>
+    </div>
+    <div class="cell">
+      <span class="who">Henry</span>
+      <span class="role">Short haul</span>
+      <p>Flies Sydney–Melbourne twenty times a week. Extremely route-familiar — rarely uses
+      airline apps, relying on fellow pilots and habit. An overabundance of data apps has
+      made him resistant to new tools.</p>
+    </div>
+  </div>
+
+  <div class="figs">
+    <figure class="fig"><a href="../flightpulse/assets/job-map.jpg" target="_blank" rel="noopener"><img src="../flightpulse/assets/job-map.jpg" width="2000" height="1125" loading="lazy" alt="Job map of a pilot's mission, from retrieving the roster through briefing the crew, flying the route and assessing performance"></a><figcaption>Job map — what pilots are trying to get done, from retrieving the roster to assessing their own performance</figcaption></figure>
+    <figure class="fig"><a href="../flightpulse/assets/personas.jpg" target="_blank" rel="noopener"><img src="../flightpulse/assets/personas.jpg" width="2000" height="1138" loading="lazy" alt="Persona board for Qantas pilots John (long haul) and Henry (short haul), with goals, needs, pain points and personality"></a><figcaption>Persona board — John (long haul) and Henry (short haul)</figcaption></figure>
+  </div>
+
+  <h3 style="margin-top:2.8rem">Four insights that shaped everything</h3>
+  <div class="cells">
+    <div class="cell">
+      <h3>High noise-to-signal ratio</h3>
+      <p>Pilots make scores of complicated decisions in a short window with too many data
+      sources. More information wasn't the answer — better-filtered information was.</p>
+    </div>
+    <div class="cell">
+      <h3>Safety and fuel are inseparable</h3>
+      <p>Taking on more fuel feels like a safety decision, not an efficiency one. Habitually
+      loading extra fuel reflects the anxiety of the unknown — which data could address.</p>
+    </div>
+    <div class="cell">
+      <h3>Pilots trust people over systems</h3>
+      <p>In uncertainty, pilots ask a trusted colleague, not a computer. The design needed to
+      feel like it surfaced collective pilot wisdom, not cold algorithmic output.</p>
+    </div>
+    <div class="cell">
+      <h3>Context matters as much as data</h3>
+      <p>"I don't just want to know an event occurred — I want to know why, so I can do
+      something about it." Data without explanation was noise.</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="kicker">03 · Design process</span>
+  <h2>From 25 ideas to 5 features in nine months</h2>
+  <p class="lede">Design ran in parallel with continuous research, never sequentially — two
+  three-day design thinking workshops with the full 19-person cross-company team, pilot
+  validation at an EFB industry conference, and 90-minute think-aloud sessions with pilots
+  across multiple airlines.</p>
+
+  <p>Every decision was pressure-tested against the real constraints of the cockpit: a pilot
+  thirty minutes from departure, wearing a headset, in a small space, under ambient light,
+  who needs to get in and out of the app in under three minutes.</p>
+
+  <ol class="timeline">
+    <li><span class="when">June 2019</span><span class="b"><b>Project kickoff</b><span>Cross-company team formed across GE and Qantas</span></span></li>
+    <li><span class="when">July – Aug 2019</span><span class="b"><b>Pilot interviews &amp; survey</b><span>15 interviews, 88 outcome statements, 125 pilots surveyed</span></span></li>
+    <li><span class="when">August 2019</span><span class="b"><b>Design thinking workshop #1</b><span>Insights and goals, MVP prioritisation, sketching</span></span></li>
+    <li><span class="when">Sep – Oct 2019</span><span class="b"><b>Wireframes &amp; pilot validation</b><span>Initial MVP tested at EFB conference and with Qantas pilots</span></span></li>
+    <li><span class="when">November 2019</span><span class="b"><b>Workshop #2 + usability testing</b><span>Finalised MVP scope; 10-pilot think-aloud sessions</span></span></li>
+    <li><span class="when">December 2019</span><span class="b"><b>Final visual design &amp; handoff</b><span>High-fidelity dark mode designs, interaction specs</span></span></li>
+    <li><span class="when">March 2020</span><span class="b"><b>Beta release</b><span>Launched to the Qantas fleet; GA planned for June 2020</span></span></li>
+  </ol>
+
+  <h3 style="margin-top:2.8rem">The three-day workshop</h3>
+  <p>I planned and facilitated both workshops, bringing engineers, data scientists, safety
+  analysts and pilots from GE and Qantas into the same room for three days.</p>
+  <div class="cols three">
+    <div>
+      <span class="day">Day one</span>
+      <h3>Understanding the goals</h3>
+      <p>The full team reviewed research findings, business requirements and pilot
+      requirements. Pilot SMEs guided everyone through what actually matters in the cockpit.</p>
+    </div>
+    <div>
+      <span class="day">Day two</span>
+      <h3>Defining the MVP</h3>
+      <p>Prioritised 25+ product ideas on an importance/effort matrix, balancing what pilots
+      wanted against what engineering could ship by March 2020.</p>
+    </div>
+    <div>
+      <span class="day">Day three</span>
+      <h3>Sketching</h3>
+      <p>Teams sketched MVP ideas for Threats &amp; Events, Holding Fuel and the Fuel
+      Wildcard — shared, critiqued, re-sketched, and left with concepts to validate.</p>
+    </div>
+  </div>
+
+  <div class="figs">
+    <figure class="fig"><a href="../flightpulse/assets/workshop-sketches.jpg" target="_blank" rel="noopener"><img src="../flightpulse/assets/workshop-sketches.jpg" width="2000" height="847" loading="lazy" alt="Workshop sketches of Threats &amp; Events, Holding Fuel and an additional fuel data wildcard concept on iPad frames"></a><figcaption>Workshop sketches, day three — Threats &amp; Events, Holding Fuel and a wildcard fuel concept</figcaption></figure>
+    <figure class="fig"><a href="../flightpulse/assets/wireframes.jpg" target="_blank" rel="noopener"><img src="../flightpulse/assets/wireframes.jpg" width="2400" height="1071" loading="lazy" alt="Three iPad wireframes of the Preflight screen exploring threats and errors, holding and route maps for a London to Perth flight"></a><figcaption>Wireframe concepts — three MVP layouts for the Preflight screen</figcaption></figure>
+  </div>
+
+  <h3 style="margin-top:2.8rem">Four principles, drawn from pilots rather than convention</h3>
+  <ol class="steps">
+    <li><span class="n">01</span><span class="b"><b>Save me time</b><span>With massive information volume and limited time, any shortcut is a feature. Showing fuel burn filtered by fleet saved pilots the mental load of converting time into fuel.</span></span></li>
+    <li><span class="n">02</span><span class="b"><b>Recent above seasonal</b><span>What happened in the past two to four weeks matters more to a decision than year-over-year trends. Recency became a first-class filter throughout the UI.</span></span></li>
+    <li><span class="n">03</span><span class="b"><b>Transparency of limitations</b><span>For historical aggregates, being explicit about how a number was calculated — and what its limits are — let pilots make their own judgement call. Trust was earned, not assumed.</span></span></li>
+    <li><span class="n">04</span><span class="b"><b>Less context is more</b><span>Show the average. Let the pilot decide whether today is unusual. "Here is the information, here is how we got it — do with it what you want." No over-interpretation.</span></span></li>
+  </ol>
+
+  <figure class="fig dark"><a href="../flightpulse/assets/final-designs.jpg" target="_blank" rel="noopener"><img src="../flightpulse/assets/final-designs.jpg" width="2400" height="829" loading="lazy" alt="Four final dark mode iPad screens: flight overview, average holding, average actual vs planned fuel, and threats and events"></a><figcaption>Final high-fidelity dark mode screens — overview, average holding, planned vs actual fuel, Threats &amp; Events. Tap to enlarge.</figcaption></figure>
+
+  <blockquote class="pull">
+    <p>"If you're not trying to change a behaviour, there's no point in showing us data."</p>
+    <cite>Pilot · design thinking workshop, day two</cite>
+  </blockquote>
+</div></section>
+
+<section><div class="wrap">
+  <span class="kicker">04 · Validation</span>
+  <h2>The MVP that wasn't good enough, and the pivot that made it ship</h2>
+  <p class="lede">Our first round of pilot validation was humbling. The initial MVP didn't have
+  enough content to earn a place on the EFB, and pilots said so directly. Rather than argue,
+  I went back to the drawing board.</p>
+
+  <div class="cols two">
+    <div>
+      <h3>Round one — initial concept testing</h3>
+      <p>Tested low-fidelity sketches and early wireframes with pilots from three airlines.
+      The feedback was consistent: the MVP felt thin. Pilots started telling us what they
+      <em>actually</em> needed, which opened the door to significant scope expansion.</p>
+      <p>I documented every additional need, knowing we couldn't build them all. The goal was
+      to understand the full picture before deciding what to cut.</p>
+    </div>
+    <div>
+      <h3>Round two — EFB conference + 10 pilot sessions</h3>
+      <p>I turned the expanded concepts into a clickable prototype and took it to an EFB
+      industry conference for desirability feedback, then ran 90-minute think-aloud sessions
+      with 10 Qantas pilots, both long-haul and short-haul.</p>
+      <p>The ask: prioritise every feature down to a top five. The result — their top five
+      included all four of our MVP ideas. That gave me the case to argue we could do all five
+      in time.</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:2.8rem">What we learned, feature by feature</h3>
+  <div class="cells">
+    <div class="cell">
+      <span class="role">Threats &amp; events</span>
+      <h3>Most valuable to Qantas</h3>
+      <p>Pilots wanted a text list explaining events and why they occur — not icons or
+      graphics, which go stale as events are added and removed. The context behind an event
+      mattered as much as the event.</p>
+    </div>
+    <div class="cell">
+      <span class="role">Holding data</span>
+      <h3>Duration and fuel, not location</h3>
+      <p>Pilots don't need to know where holding patterns are. They need to know how long
+      holding typically runs for their arrival time and how much fuel it burns. A
+      "Google-style" time-of-day chart — sketched by a Qantas pilot — became the model.</p>
+    </div>
+    <div class="cell">
+      <span class="role">Planned vs actual fuel</span>
+      <h3>Drill-down by phase of flight</h3>
+      <p>High-level averages were interesting; the breakdown was useful. Taxi out, climb, en
+      route — understanding <em>where</em> the variance happened beat knowing that variance
+      existed.</p>
+    </div>
+    <div class="cell">
+      <span class="role">Map / vertical profile</span>
+      <h3>Dropped from the MVP — correctly</h3>
+      <p>Neither group found maps necessary. "You fly the route you are dispatched to fly."
+      Historical flight paths were mildly interesting but not decision-relevant. Cutting it
+      simplified the app without losing pilot value.</p>
+    </div>
+  </div>
+
+  <figure class="fig"><a href="../flightpulse/assets/research-protocol.jpg" target="_blank" rel="noopener"><img src="../flightpulse/assets/research-protocol.jpg" width="2000" height="1042" loading="lazy" alt="The clickable FlightPulse prototype beside the research protocol document for the think-aloud sessions"></a><figcaption>The clickable prototype and research protocol — October 2019 collaboration-week think-aloud sessions</figcaption></figure>
+</div></section>
+
+<section><div class="wrap">
+  <span class="kicker">05 · Outcome</span>
+  <h2>Shipped to Qantas, measured in kilograms</h2>
+  <p class="lede">The product that launched in March 2020 was designed by pilots, for pilots —
+  and the data reflects it.</p>
+
+  <div class="stats">
+    <div class="stat g"><span class="v">5.71MM kg</span><span class="k">CO₂ emissions avoided in year one</span></div>
+    <div class="stat g"><span class="v">1.88MM kg</span><span class="k">fuel saved in year one</span></div>
+    <div class="stat"><span class="v">6,000+</span><span class="k">pilots trusting FlightPulse® with their data</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="kicker">06 · What I'd take forward</span>
+  <h2>Three things this project taught me</h2>
+  <ol class="steps">
+    <li><span class="n">01</span><span class="b"><b>Pilot scepticism was a design constraint, not a problem to solve</b><span>The resistance to "yet another app" forced the product to be genuinely useful rather than merely functional. Designing for adoption meant designing for trust, which meant radical transparency about how data was derived and where it stopped being reliable.</span></span></li>
+    <li><span class="n">02</span><span class="b"><b>Scope creep from user research is a signal, not a failure</b><span>When the initial MVP generated "scope creep," it was because pilots were telling us the original scope wasn't enough. The key was documenting everything, then using a second validation round to let pilots prioritise — turning their demands into our roadmap argument.</span></span></li>
+    <li><span class="n">03</span><span class="b"><b>Cross-company design teams need structural trust-building</b><span>Working across GE and Qantas meant two cultures, two technical stacks and two sets of priorities. The design thinking workshops were the single best tool for getting engineers, data scientists, safety analysts and pilots speaking the same language about what the product needed to do.</span></span></li>
+  </ol>
+</div></section>
+
+</div><!-- /gated-content -->
+
+
+<div class="foot"><div class="wrap">
+  <span class="kicker">Get in touch</span>
+  <h2><span class="g">Always happy to</span> talk about design</h2>
+  <div class="ctas"><a class="btn solid" href="mailto:scherry.sweeney@gmail.com">scherry.sweeney@gmail.com</a><a class="btn line" href="https://linkedin.com/in/scherrysweeney">LinkedIn ↗</a><a class="btn line" href="a-editorial.html#work">← All work</a></div>
+  <small><span>Scherry Sweeney — Product Designer</span><span>FlightPulse® Preflight · GE Aviation · 2019–2020</span></small>
+</div></div>
+<script>
+(function () {
+  var KEY = 'ge-preflight-unlocked-v2';
+  var HASH = "5a0cb6e5ed60ad1ef14e16ce156c738fa9c1db4a84df4e27d45d771567245a39";
+  var gated = document.getElementById('gated-content');
+  var gateWrap = document.getElementById('gate-wrap');
+  var form = document.getElementById('gate-form');
+  var input = document.getElementById('gate-password');
+  var err = document.getElementById('gate-error');
+
+  function toHex(buf) {
+    return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+      return ('00' + b.toString(16)).slice(-2);
+    }).join('');
+  }
+
+  function reveal() {
+    if (gated) gated.style.display = '';
+    if (gateWrap) gateWrap.style.display = 'none';
+  }
+
+  try { if (sessionStorage.getItem(KEY) === '1') reveal(); } catch (e) {}
+
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!window.crypto || !window.crypto.subtle) {
+        err.textContent = 'This browser cannot verify the password. Try a modern browser.';
+        err.style.display = 'block';
+        return;
+      }
+      window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(input.value || ''))
+        .then(function (buf) {
+          if (toHex(buf) === HASH) {
+            try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+            err.style.display = 'none';
+            reveal();
+          } else {
+            err.style.display = 'block';
+          }
+        });
+    });
+  }
+})();
+</script>
+</body></html>
