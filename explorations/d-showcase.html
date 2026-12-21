@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Scherry Sweeney — Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+
+:root{
+  color-scheme:light;
+  --page:#EFEDF1; --panel:#FFFFFF; --soft:#E5E2E8;
+  --deep:#26132F; --deep-2:#341B40; --accent:#F4B3D6; --accent-ink:#26132F;
+  --ink:#17121B; --ink-2:#56505C; --ink-3:#8A8490; --line:#DAD6DE;
+  --sans:"Figtree","Inter",system-ui,sans-serif;
+  --r:22px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:16.5px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;display:block}
+.xbar{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 16px;background:var(--deep);color:#e9dcec;font:500 12px/1.4 var(--sans);letter-spacing:.02em}
+.xbar a{color:#fff}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(10px,1.6vw,20px)}
+.inner{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;text-wrap:balance}
+p{margin:0 0 1em}
+.eb{display:inline-flex;align-items:center;gap:8px;font:600 11.5px/1.4 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
+.eb::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.on-dark .eb,.eb.light{color:#cdb9d3}
+
+/* buttons: pill with a round icon well, like "Book a Call" */
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:6px 18px 6px 6px;font:600 15px/1 var(--sans);text-decoration:none;white-space:nowrap}
+.btn .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none}
+.btn .ic svg{width:15px;height:15px}
+.btn.pink{background:var(--accent);color:var(--accent-ink)}
+.btn.pink .ic{background:var(--deep);color:var(--accent)}
+.btn.glass{padding:14px 20px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn.deep{background:var(--deep);color:#fff}
+.btn.deep .ic{background:var(--accent);color:var(--deep)}
+.btn.line{padding:14px 20px;border:1px solid var(--line);background:var(--panel)}
+
+/* hero: a framed dark "screen" with a blurred project backdrop */
+.hero{position:relative;margin-top:clamp(10px,1.6vw,20px);border-radius:28px;overflow:hidden;background:var(--deep);color:#fff;isolation:isolate;min-height:min(860px,92vh);display:flex;flex-direction:column}
+.hero .bg{position:absolute;inset:-40px;z-index:-2;background:url(img/qb-invoices.jpg) center/cover;filter:blur(26px) saturate(.6);opacity:.55}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(70% 60% at 50% 55%,rgba(38,19,47,.35),rgba(38,19,47,.92) 80%),
+  linear-gradient(180deg,rgba(20,10,26,.55),rgba(20,10,26,.2) 40%,rgba(20,10,26,.85))}
+.hnav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(16px,2.4vw,28px) clamp(16px,3vw,40px)}
+.mark{font:700 clamp(22px,2.4vw,30px)/1 var(--sans);letter-spacing:-.04em;text-decoration:none}
+.mark b{color:var(--accent);font-weight:700}
+.hnav .links{display:flex;gap:4px;padding:5px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hnav .links a{padding:9px 16px;border-radius:10px;font-size:14px;font-weight:500;text-decoration:none;color:#eee4f0}
+.hnav .links a:hover{background:rgba(255,255,255,.1)}
+@media (max-width:820px){.hnav .links{display:none}}
+.hero .center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(40px,7vw,80px) clamp(16px,4vw,40px)}
+.hero h1{font-size:clamp(40px,7.4vw,96px);line-height:1.02;max-width:14ch}
+.thumbs{display:inline-flex;vertical-align:middle;margin:0 .12em;transform:translateY(-.06em)}
+.thumbs img{width:.82em;height:.82em;border-radius:50%;object-fit:cover;object-position:top left;border:3px solid var(--deep);margin-left:-.22em;background:#fff}
+.thumbs img:first-child{margin-left:0}
+.hero .sub{font-size:clamp(16px,1.6vw,19px);line-height:1.5;color:#e3d6e6;max-width:40ch;margin:24px auto 0}
+.hero .ctas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.hero .meta{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;padding:18px clamp(16px,3vw,40px);border-top:1px solid rgba(255,255,255,.1);font-size:13.5px;color:#cdb9d3}
+.hero .meta a{text-decoration:none}
+
+/* split "slides" */
+.pair{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(8px,1vw,12px);margin-top:clamp(8px,1vw,12px)}
+.pair.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.pair.flip>.deep{order:2}
+@media (max-width:860px){.pair,.pair.flip{grid-template-columns:1fr}.pair.flip>.deep{order:0}}
+.slab{border-radius:var(--r);overflow:hidden;position:relative}
+.slab.deep{background:var(--deep);color:#fff;padding:clamp(26px,4vw,52px);display:flex;flex-direction:column;min-height:clamp(420px,46vw,600px)}
+.slab.soft{background:var(--soft);display:flex;align-items:center;justify-content:center;padding:clamp(22px,4vw,56px) clamp(14px,3vw,40px)}
+.slab.white{background:var(--panel)}
+
+/* intro statement + tag pills */
+.intro h2{font-size:clamp(30px,3.9vw,50px);line-height:1.08;max-width:18ch;margin-top:18px}
+.tags{position:relative;margin-top:auto;height:clamp(200px,20vw,250px);padding-top:30px}
+.tag{position:absolute;display:grid;place-items:center;border-radius:999px;font:600 clamp(20px,2.4vw,30px)/1 var(--sans);letter-spacing:-.02em;white-space:nowrap}
+.tag.w{background:#fff;color:var(--ink);padding:.62em 1.05em}
+.tag.p{background:var(--accent);color:var(--deep);width:clamp(66px,7vw,92px);aspect-ratio:1}
+.tag.p svg{width:42%;height:42%}
+.t1{left:0;top:20%;transform:rotate(-8deg)}
+.t2{left:31%;top:22%}
+.t3{left:44%;top:18%;transform:rotate(-6deg)}
+.t4{left:72%;top:12%}
+.t5{left:1%;top:60%}
+.t6{left:17%;top:60%;transform:rotate(18deg)}
+.t7{left:46%;top:62%}
+.t8{left:60%;top:58%;transform:rotate(-14deg)}
+@media (max-width:560px){.tag{font-size:17px}.tag.p{width:52px}.t2{left:36%}.t3{left:52%}.t4{left:80%;top:20%}.t6{left:20%}.t7{left:52%}.t8{left:66%}}
+
+.stat{display:flex;flex-direction:column;justify-content:center;width:100%;max-width:440px;text-align:left}
+.stat h3{font-size:clamp(22px,2.2vw,28px);line-height:1.15;margin-top:12px;max-width:16ch}
+.stat .big{margin:clamp(28px,4vw,48px) 0;background:var(--deep);color:var(--accent);border-radius:999px;font:500 clamp(64px,8vw,104px)/1 var(--sans);letter-spacing:-.05em;padding:.24em .4em .28em;text-align:center}
+.stat .dots{display:flex;gap:6px;justify-content:center;margin-top:-28px;margin-bottom:34px}
+.stat .dots i{width:6px;height:6px;border-radius:50%;background:var(--ink-3);opacity:.4}
+.stat .dots i:first-child{opacity:1;background:var(--deep)}
+.stat p{color:var(--ink-2);font-size:15px;border-top:1px solid var(--line);padding-top:16px;margin:0}
+
+/* section heading on the page */
+.shead{text-align:center;padding:clamp(70px,10vw,130px) 16px clamp(28px,4vw,44px)}
+.shead h2{font-size:clamp(34px,5vw,64px);line-height:1.04;max-width:18ch;margin:14px auto 0}
+.shead p{color:var(--ink-2);max-width:56ch;margin:18px auto 0;font-size:clamp(16px,1.5vw,18.5px)}
+
+/* project slides */
+.case .top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.case .co{font:700 clamp(19px,1.8vw,23px)/1.1 var(--sans);letter-spacing:-.03em}
+.case .yr{font-size:13px;color:#cdb9d3;white-space:nowrap}
+.case h3{font-size:clamp(28px,3.3vw,44px);line-height:1.06;margin-top:auto;padding-top:clamp(36px,6vw,80px);max-width:17ch}
+.case p{color:#ddcfe1;font-size:15.5px;max-width:52ch;margin:18px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px}
+.chips span{border-radius:999px;padding:6px 13px;font-size:13px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#eee4f0}
+.chips b{color:var(--accent);font-weight:700}
+.case .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.case .row small{font-size:12.5px;color:#b9a5bf}
+.media{display:flex;justify-content:center;align-items:flex-start;gap:clamp(8px,1.4vw,16px);width:100%}
+.media img{flex:0 1 auto;min-width:0;height:auto;border-radius:10px;box-shadow:0 22px 44px -24px rgba(38,19,47,.55)}
+.media.n1 img{max-width:min(100%,560px)}
+.media.n2 img{max-width:min(47%,200px)}
+.media.n3 img{max-width:min(31%,140px);border-radius:16px}
+.note{text-align:center;color:var(--ink-2);font-size:14.5px;max-width:70ch;margin:22px auto 0;padding:0 16px}
+
+/* mosaic: how I work */
+.mosaic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1vw,12px)}
+@media (max-width:760px){.mosaic{grid-template-columns:1fr}}
+.tile{border-radius:var(--r);padding:clamp(24px,3.4vw,44px);min-height:clamp(300px,30vw,380px);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.tile.deep{background:var(--deep);color:#fff}
+.tile.white{background:var(--panel)}
+.tile.pink{background:var(--accent);color:var(--deep)}
+.tile h2{font-size:clamp(32px,4.2vw,56px);line-height:1.04;margin-top:auto;max-width:12ch}
+.tile .watermark{position:absolute;right:-.06em;top:-.22em;font:700 clamp(160px,20vw,260px)/1 var(--sans);letter-spacing:-.06em;color:rgba(255,255,255,.05)}
+.tile h3{font-size:clamp(22px,2.2vw,28px);line-height:1.12;max-width:16ch}
+.tile p{font-size:15.5px;color:var(--ink-2);margin-top:14px;max-width:46ch}
+.tile.pink p{color:#4a2c55}
+.tile .num{margin-top:auto;padding-top:28px;display:flex;justify-content:space-between;align-items:flex-end;font:600 13px var(--sans);color:var(--ink-3)}
+.tile .num b{font:500 clamp(48px,5vw,64px)/.9 var(--sans);letter-spacing:-.05em;color:var(--ink)}
+.tile.pink .num,.tile.pink .num b{color:var(--deep)}
+
+/* about: plain "Project Results" style text */
+.prose{max-width:760px;margin:0 auto;padding:0 clamp(16px,4vw,24px)}
+.prose h2{font-size:clamp(26px,2.6vw,32px);line-height:1.15;margin:12px 0 18px}
+.prose .lede{font-size:clamp(18px,1.8vw,21px);line-height:1.5;color:var(--ink)}
+.prose p{color:var(--ink-2)}
+
+/* experience */
+.xp{background:var(--panel);border-radius:var(--r);padding:clamp(22px,4vw,52px)}
+.xp .hd{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,32px)}
+.xp h2{font-size:clamp(30px,3.8vw,48px);line-height:1.05;margin-top:12px}
+.roles{list-style:none;margin:0;padding:0}
+.roles li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;padding:20px 0;border-top:1px solid var(--line);align-items:start}
+.roles .when{justify-self:start;font-size:13px;font-weight:600;border-radius:999px;padding:5px 12px;background:var(--soft);color:var(--ink-2);white-space:nowrap}
+.roles li:first-child .when{background:var(--deep);color:var(--accent)}
+.roles b{display:block;font-size:18px;letter-spacing:-.02em;margin-bottom:2px}
+.roles .what>span{color:var(--ink-2);font-size:15.5px}
+@media (max-width:600px){.roles li{grid-template-columns:1fr;gap:8px}}
+
+/* capabilities */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1vw,12px)}
+@media (max-width:860px){.skills{grid-template-columns:1fr}}
+.skill{background:var(--panel);border-radius:var(--r);padding:26px}
+.skill .h{display:inline-block;font-weight:700;font-size:15px;border-radius:999px;padding:6px 14px;background:var(--accent);color:var(--deep);margin-bottom:14px}
+.skill p{color:var(--ink-2);font-size:15px;margin:0}
+
+/* contact */
+.contact{margin-top:clamp(70px,10vw,130px)}
+.contact .deep{min-height:auto;justify-content:center}
+.contact h2{font-size:clamp(34px,5vw,64px);line-height:1.04;max-width:13ch;margin-top:16px}
+.contact p{color:#ddcfe1;max-width:46ch;margin:20px 0 28px;font-size:clamp(16px,1.5vw,18px)}
+.contact .ctas{display:flex;gap:10px;flex-wrap:wrap}
+.contact .ctas .btn.glass{padding:14px 20px}
+footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:28px clamp(16px,3vw,32px) 44px;font-size:13px;color:var(--ink-3)}
+:focus-visible{outline:2px solid var(--deep);outline-offset:3px}
+.hero :focus-visible,.deep :focus-visible{outline-color:var(--accent)}
+
+</style>
+</head>
+<body>
+<div class="xbar"><span>Design exploration · D · Showcase</span><a href="index.html">All options</a><a href="../index.html">Current site</a></div>
+
+<div class="wrap">
+<header class="hero" id="top"><span class="bg" aria-hidden="true"></span>
+  <nav class="hnav">
+    <a class="mark" href="#top">Scherry<b>.</b>Sweeney</a>
+    <div class="links"><a href="#work">Work</a><a href="#how">How I work</a><a href="#about">About</a><a href="#experience">Experience</a></div>
+    <a class="btn pink" href="mailto:scherry.sweeney@gmail.com"><span class="ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v5.5a2 2 0 0 0 2 2h6.5M10 8l2.5 2.5L10 13"/></svg></span>Get in touch</a>
+  </nav>
+  <div class="center">
+    <span class="eb light">Product designer · B2B SaaS · 15+ years</span>
+    <h1 style="margin-top:20px">Bridging design <span class="thumbs" aria-hidden="true"><img src="img/qb-invoices.jpg" alt=""><img src="img/fp-final1.jpg" alt=""><img src="../act-mobile/assets/contact-detail.png" alt=""></span> and engineering</h1>
+    <p class="sub">Design systems, AI-driven workflows, and products that are approachable for beginners and powerful for experts.</p>
+    <div class="ctas"><a class="btn pink" href="#work"><span class="ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v5.5a2 2 0 0 0 2 2h6.5M10 8l2.5 2.5L10 13"/></svg></span>See the work</a><a class="btn glass" href="mailto:scherry.sweeney@gmail.com">Email me</a></div>
+  </div>
+  <div class="meta"><span>Scherry Sweeney · Philadelphia, PA</span><span><a href="mailto:scherry.sweeney@gmail.com">scherry.sweeney@gmail.com</a> · <a href="https://linkedin.com/in/scherrysweeney">LinkedIn ↗</a></span></div>
+</header>
+
+<section class="pair intro">
+  <div class="slab deep on-dark">
+    <span class="eb">What I do</span>
+    <h2>Making complex software feel simple — for beginners and experts alike.</h2>
+    <div class="tags" aria-hidden="true">
+  <span class="tag w t1">Research</span><span class="tag p t2"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 2l1.9 5.6L17.5 9.5l-5.6 1.9L10 17l-1.9-5.6L2.5 9.5l5.6-1.9z"/><path d="M18.5 13l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg></span>
+  <span class="tag w t3">Systems</span><span class="tag p t4"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="14" width="4" height="7" rx="1"/><rect x="10" y="10" width="4" height="11" rx="1"/><rect x="17" y="6" width="4" height="15" rx="1"/><path d="M3 10l6-5 4 3 7-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <span class="tag p t5"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l10 5.5-10 5.5L2 7.5z"/><path d="M4.2 11.3L12 15.6l7.8-4.3L22 12.5l-10 5.5-10-5.5z" opacity=".75"/><path d="M4.2 15.8L12 20.1l7.8-4.3 2.2 1.2-10 5.5-10-5.5z" opacity=".5"/></svg></span><span class="tag w t6">Prototype</span>
+  <span class="tag p t7"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.5 3.5c3-1.4 5.4-1.3 6-.9.4.6.5 3-1 6l-6.3 6.3-4.1-4.1z"/><path d="M8.2 9.7L5 9.4 2.5 12l4.3.8zM14.3 15.8l.3 3.2L12 21.5l-.8-4.3z"/><path d="M6.5 15.5c-1.6.4-2.6 1.9-3 5 3.1-.4 4.6-1.4 5-3z"/></svg></span><span class="tag w t8">Ship it</span>
+</div>
+  </div>
+  <div class="slab soft"><div class="stat">
+    <span class="eb">By the numbers</span>
+    <h3>The experience behind the work</h3>
+    <div class="big">15+</div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <p>Years designing B2B SaaS — from a two-sided marketplace as a team of one to commercial aviation at GE and a CRM used by thousands of sales teams.</p>
+  </div></div>
+</section>
+
+<div class="shead" id="work"><span class="eb">Selected work</span>
+  <h2>Three projects, three different problems</h2>
+  <p>A data product for commercial pilots, an invoicing integration designed with an AI agent, and a mobile CRM rebuilt from the ground up.</p>
+</div>
+<article class="pair case">
+  <div class="slab deep on-dark">
+    <div class="top"><span class="co">Act! + QuickBooks</span><span class="yr">2026</span></div>
+    <h3>Getting a sales team and an accounting system to agree about money</h3>
+    <p>An invoicing and payments integration where most of the design work is in the paths that fail, not the one that works. Thirteen screens, every state a person can land on — blocked, empty, unreadable, loading, permission-denied, mid-send — plus an honest account of designing in partnership with an AI agent: what it made possible, and which calls still had to be made by a person.</p>
+    <div class="chips"><span><b>123</b> states designed</span><span><b>4</b> clickable walkthroughs</span><span>UX &amp; interaction design</span></div>
+    <div class="row"><a class="btn pink" href="../quickbooks/index.html"><span class="ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v5.5a2 2 0 0 0 2 2h6.5M10 8l2.5 2.5L10 13"/></svg></span>Read the case study</a><small>Password required</small></div>
+  </div>
+  <div class="slab soft"><div class="media n1"><img src="img/qb-invoices.jpg" width="1280" height="934" alt="Act! Invoices &amp; Payments screen: invoices waiting to be sent to QuickBooks, one blocked" loading="lazy"></div></div>
+</article>
+<article class="pair case flip">
+  <div class="slab deep on-dark">
+    <div class="top"><span class="co">GE Aviation</span><span class="yr">2019–2020</span></div>
+    <h3>Putting data in the hands of pilots before they leave the gate</h3>
+    <p>Commercial pilots make dozens of high-stakes decisions in the ninety minutes before departure, and they did not want another app. Research across fifteen interviews and a survey of a hundred and twenty-five pilots sent our first MVP back to the drawing board — and produced the pivot that got it shipped to the Qantas fleet.</p>
+    <div class="chips"><span><b>5.71MM kg</b> CO₂ avoided, year one</span><span><b>6,000+</b> pilots</span><span>UX lead · research &amp; design</span></div>
+    <div class="row"><a class="btn pink" href="../flightpulse/index.html"><span class="ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v5.5a2 2 0 0 0 2 2h6.5M10 8l2.5 2.5L10 13"/></svg></span>Read the case study</a><small>Password required</small></div>
+  </div>
+  <div class="slab soft"><div class="media n2"><img src="img/fp-final1.jpg" width="1161" height="1551" alt="FlightPulse Preflight flight overview in dark mode" loading="lazy"><img src="img/fp-final2.jpg" width="966" height="1549" alt="FlightPulse Preflight average holding screen in dark mode" loading="lazy"></div></div>
+</article>
+<article class="pair case">
+  <div class="slab deep on-dark">
+    <div class="top"><span class="co">Act! Mobile</span><span class="yr">iOS &amp; Android</span></div>
+    <h3>Rebuilding a mobile CRM from the ground up</h3>
+    <p>The existing app was underperforming, and the research said the answer was a rebuild rather than another round of patches. Interviews and prototype testing settled the navigation model and pulled proximity search into the MVP — and the token-based design system built alongside it is what product and engineering keep building on a year later.</p>
+    <div class="chips"><span><b>iOS + Android</b> shipped together</span><span><b>2</b> designers</span><span>Research → delivery</span></div>
+    <div class="row"><a class="btn pink" href="../act-mobile/index.html"><span class="ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v5.5a2 2 0 0 0 2 2h6.5M10 8l2.5 2.5L10 13"/></svg></span>Read the case study</a><small>Password required</small></div>
+  </div>
+  <div class="slab soft"><div class="media n3"><img src="../act-mobile/assets/contact-list.png" width="375" height="844" alt="Act! Mobile contact list" loading="lazy"><img src="../act-mobile/assets/contact-detail.png" width="375" height="844" alt="Act! Mobile contact details" loading="lazy"><img src="../act-mobile/assets/opportunities.png" width="375" height="844" alt="Act! Mobile opportunities summary" loading="lazy"></div></div>
+</article>
+<p class="note">All three case studies cover client or employer work and are password protected. Each page shows an open summary, and the full study is a request away — <a href="mailto:scherry.sweeney@gmail.com?subject=Portfolio%20access">email me</a> and I'll send the password.</p>
+
+<div class="shead" id="how"><span class="eb">How I work</span><h2>Three things that show up in every project</h2></div>
+<div class="mosaic">
+  <div class="tile deep"><span class="eb light">Principles</span><h2>How I work</h2></div>
+  <div class="tile white"><h3>AI-augmented, not AI-outsourced</h3><p>I use agentic workflows to generate and stress-test directions at a scale that changes what's feasible — then bring the judgement the agent can't: what to build and what to refuse, what looks wrong, which question to ask, and when the work is finished rather than merely polished.</p><div class="num"><span>How I work</span><b>01</b></div></div><div class="tile pink"><h3>Systems that outlast the project</h3><p>Tokens, documentation and component libraries built so engineers, designers, PMs and AI agents all work from one source of truth. The system is usually the reason the second half of a project moves faster than the first.</p><div class="num"><span>How I work</span><b>02</b></div></div><div class="tile white"><h3>Designs engineers can actually build</h3><p>Research and strategy through IA, interaction and visual design — then staying with it through implementation. Having shipped production front-end myself, I design inside real constraints, anticipate where a pattern will fight the stack, and write the spec that keeps the intent intact once someone else is building it.</p><div class="num"><span>How I work</span><b>03</b></div></div>
+</div>
+
+<div class="shead" id="about" style="padding-bottom:0"></div>
+<div class="prose">
+  <span class="eb">About</span>
+  <h2>Fifteen years of making complex software feel simple</h2>
+  <p class="lede">I'm a senior product designer with 15+ years in B2B SaaS, across large organisations and early-stage startups — equally comfortable owning product strategy, shaping design systems, and crafting pixel-perfect UI.</p><p>Lately that includes AI-driven agentic workflows, used to rapidly generate and stress-test design directions before they ever reach a whiteboard or a Figma file. As Director of UX at ACT! (Swiftpage), I lead design across a CRM platform used by thousands of sales and customer-facing teams — from IA and interaction patterns to a design system rebuilt with tokens, markdown documentation and AI-ready skill files usable by developers, designers, PMs and AI agents alike.</p><p>The work before that taught me different things. At GE Aviation I designed for commercial airline pilots, where the constraint was a dark cockpit, ninety minutes, and users with every reason to distrust a new tool. At Cox Automotive I worked at enterprise scale, consolidating competing design systems across a family of brands. And for nearly a decade at BountyJobs I was the sole designer on a two-sided marketplace, owning IA, interaction, visual design and front-end implementation — a first-hand education in what it actually takes to ship as a design team of one.</p><p>For nearly a decade I implemented my own designs in production — HTML, CSS and JavaScript — and although I'm not in the codebase today, that's the part of my background engineers notice first. It means I can scope what's feasible before it costs a sprint, understand why one pattern is cheap and another expensive, and write specs that survive contact with implementation. When I need something clickable now, I build it with AI-assisted tooling rather than in a code editor.</p><p>I care about software that's <strong>approachable for beginners and powerful for experts</strong>, and about creating leverage that goes beyond a traditional engineering + product + design structure.</p>
+</div>
+
+<div style="height:clamp(56px,8vw,100px)"></div>
+<section class="xp" id="experience">
+  <div class="hd"><div><span class="eb">Experience</span><h2>Where I've done it</h2></div><span class="eb">1998 – present</span></div>
+  <ol class="roles"><li><span class="when">2021 – present</span><span class="what"><b>Director of UX · ACT! (Swiftpage)</b><span>CRM SaaS platform, cloud and desktop. Design system, mobile rebuild, AI-first design workflow.</span></span></li><li><span class="when">2020 – 2021</span><span class="what"><b>UX Architect · Cox Automotive</b><span>Enterprise automotive inventory platform. Research through hi-fi prototypes; consolidated design systems across brands.</span></span></li><li><span class="when">2019 – 2020</span><span class="what"><b>Senior UX &amp; Interaction Designer · GE Aviation</b><span>FlightPulse® Preflight for commercial airline pilots, designed across GE and Qantas.</span></span></li><li><span class="when">2019 – 2021</span><span class="what"><b>Design mentor · Thinkful</b><span>UX/UI curriculum. Design and code reviews, career coaching for career-changers.</span></span></li><li><span class="when">2010 – 2019</span><span class="what"><b>Senior UX/UI Engineer · BountyJobs</b><span>Sole designer on a two-sided recruiting marketplace. Full product overhaul drove a 30%+ increase in submissions, interviews and hires.</span></span></li><li><span class="when">1998 – 2010</span><span class="what"><b>Earlier</b><span>Webmaster at BlueCoat Systems and SolarWinds; lead web developer and producer at IBM/Tivoli.</span></span></li></ol>
+</section>
+
+<div class="shead"><span class="eb">Capabilities</span><h2>What I bring</h2></div>
+<div class="skills"><div class="skill"><span class="h">Design craft</span><p>Interaction design · UI and visual design · Information architecture · Navigation · Layout and typography · Heuristic evaluation</p></div><div class="skill"><span class="h">Design systems</span><p>Component libraries · Design tokens · Documentation and spec writing · AI-readable skill files · Cross-team consistency</p></div><div class="skill"><span class="h">Product thinking</span><p>First-principles problem framing · Jobs-to-be-done · Usability backlog · Stakeholder alignment · Product strategy and business cases</p></div><div class="skill"><span class="h">Research</span><p>User interviews · Usability testing · Think-aloud sessions · Workshops · Surveys · A/B testing · Analytics</p></div><div class="skill"><span class="h">Tools</span><p>Figma and Figma AI · Claude and agentic workflows · BMAD · Miro · Maze · Appcues · Jira · FullStory</p></div><div class="skill"><span class="h">Working with engineering</span><p>Production front-end experience (HTML5 · CSS3/LESS · JavaScript/jQuery · Bootstrap) · Material and Apple HIG · Ionic · Feasibility scoping · Specs and documentation engineers can build straight from</p></div></div>
+
+<section class="pair contact" id="contact">
+  <div class="slab deep on-dark">
+    <span class="eb">Get in touch</span>
+    <h2>Always happy to talk about design</h2>
+    <p>Questions about any of the work above, a password for the full case studies, or just a conversation about design systems and where this craft is heading — my inbox is open.</p>
+    <div class="ctas"><a class="btn pink" href="mailto:scherry.sweeney@gmail.com"><span class="ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v5.5a2 2 0 0 0 2 2h6.5M10 8l2.5 2.5L10 13"/></svg></span>scherry.sweeney@gmail.com</a><a class="btn glass" href="https://linkedin.com/in/scherrysweeney">LinkedIn ↗</a></div>
+  </div>
+  <div class="slab soft" style="padding:0"><div class="tags" style="height:100%;min-height:300px;width:100%;margin:0;padding:0">
+    <span class="tag w" style="left:8%;top:18%;transform:rotate(-7deg)">Design systems</span>
+    <span class="tag p" style="left:66%;top:14%"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l10 5.5-10 5.5L2 7.5z"/><path d="M4.2 11.3L12 15.6l7.8-4.3L22 12.5l-10 5.5-10-5.5z" opacity=".75"/><path d="M4.2 15.8L12 20.1l7.8-4.3 2.2 1.2-10 5.5-10-5.5z" opacity=".5"/></svg></span>
+    <span class="tag p" style="left:12%;top:50%"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 2l1.9 5.6L17.5 9.5l-5.6 1.9L10 17l-1.9-5.6L2.5 9.5l5.6-1.9z"/><path d="M18.5 13l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg></span>
+    <span class="tag w" style="left:32%;top:47%;transform:rotate(9deg)">AI workflows</span>
+    <span class="tag w" style="left:18%;top:76%;transform:rotate(-4deg)">Research</span>
+    <span class="tag p" style="left:62%;top:72%"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="14" width="4" height="7" rx="1"/><rect x="10" y="10" width="4" height="11" rx="1"/><rect x="17" y="6" width="4" height="15" rx="1"/><path d="M3 10l6-5 4 3 7-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div></div>
+</section>
+
+<footer><span>Scherry Sweeney — Product Designer</span><span>15+ years B2B SaaS · Philadelphia</span></footer>
+</div>
+</body></html>
