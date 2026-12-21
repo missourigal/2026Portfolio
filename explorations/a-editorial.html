@@ -67,17 +67,15 @@ p{margin:0 0 1em;max-width:62ch}
 .strip span{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
 
 /* work */
-.work{display:grid;gap:clamp(64px,9vw,120px)}
-.case{display:grid;gap:clamp(24px,3vw,40px)}
-.case .txt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,64px)}
-@media (max-width:820px){.case .txt{grid-template-columns:1fr;gap:0}}
-.shot{display:block;padding:clamp(24px,5vw,64px) 16px;border-radius:2px;text-decoration:none;background:var(--frame);border:1px solid var(--rule)}
-.media{display:flex;justify-content:center;align-items:flex-start;gap:clamp(10px,2.4vw,32px)}
+.work{display:grid;gap:0;border-top:1px solid var(--rule)}
+.case{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(28px,4vw,44px) 0;border-bottom:1px solid var(--rule)}
+@media (max-width:760px){.case{grid-template-columns:1fr;gap:22px}}
+.shot{display:flex;align-items:center;justify-content:center;min-height:clamp(220px,26vw,320px);padding:clamp(18px,2.6vw,30px);border-radius:2px;text-decoration:none;background:var(--frame);border:1px solid var(--rule)}
+.media{display:flex;justify-content:center;align-items:center;gap:clamp(8px,1.4vw,16px);width:100%}
 .media img{flex:0 1 auto;min-width:0;height:auto}
-.media.n1 img{max-width:min(100%,720px)}
-.media.n2 img{max-width:min(46%,300px)}
-.media.n3 img{max-width:min(31%,170px)}
-.media.n3 img{border-radius:18px}
+.media.n1 img{max-width:min(100%,440px)}
+.media.n2 img{max-width:min(46%,170px)}
+.media.n3 img{max-width:min(31%,110px);border-radius:14px}
 .shot img{border-radius:6px;box-shadow:0 18px 40px -18px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.06)}
 .case .label{display:flex;gap:10px;align-items:center;margin-bottom:16px}
 .case .label::before{content:"";width:7px;height:7px;background:var(--violet)}
@@ -151,32 +149,32 @@ footer{padding:28px 0 48px;font:12px var(--mono);color:var(--ink-3);display:flex
   <h2><span class="g">Three projects,</span><br>three different problems</h2>
   <p class="lede" style="margin:22px 0 clamp(48px,7vw,88px)">A data product for commercial pilots, an invoicing integration designed with an AI agent, and a mobile CRM rebuilt from the ground up.</p>
   <div class="work"><article class="case">
-  <a class="shot sand" href="../quickbooks/index.html" tabindex="-1" aria-hidden="true"><div class="media n1"><img src="img/qb-invoices.jpg" width="1280" height="934" alt="Act! Invoices &amp; Payments screen: invoices waiting to be sent to QuickBooks, one blocked" loading="lazy"></div></a>
-  <div class="txt"><div>
+  <a class="shot" href="../quickbooks/index.html" tabindex="-1" aria-hidden="true"><div class="media n1"><img src="img/qb-invoices.jpg" width="1280" height="934" alt="Act! Invoices &amp; Payments screen: invoices waiting to be sent to QuickBooks, one blocked" loading="lazy"></div></a>
+  <div class="txt">
     <span class="label">ACT! + QuickBooks Online · 2026</span>
-    <h3>Getting a sales team and an accounting system to agree about money</h3></div><div>
+    <h3>Getting a sales team and an accounting system to agree about money</h3>
     <p>An invoicing and payments integration where most of the design work is in the paths that fail, not the one that works. Thirteen screens, every state a person can land on — blocked, empty, unreadable, loading, permission-denied, mid-send — plus an honest account of designing in partnership with an AI agent: what it made possible, and which calls still had to be made by a person.</p>
     <div class="facts"><span><b>123</b> states designed</span><span><b>4</b> clickable walkthroughs</span><span>UX &amp; interaction design</span></div>
     <a class="more" href="../quickbooks/index.html">Read the case study</a><span class="lock">Password required</span>
-  </div></div>
+  </div>
 </article><article class="case">
-  <a class="shot navy" href="../flightpulse/index.html" tabindex="-1" aria-hidden="true"><div class="media n2"><img src="img/fp-final1.jpg" width="1161" height="1551" alt="FlightPulse Preflight flight overview in dark mode" loading="lazy"><img src="img/fp-final2.jpg" width="966" height="1549" alt="FlightPulse Preflight average holding screen in dark mode" loading="lazy"></div></a>
-  <div class="txt"><div>
+  <a class="shot" href="../flightpulse/index.html" tabindex="-1" aria-hidden="true"><div class="media n2"><img src="img/fp-final1.jpg" width="1161" height="1551" alt="FlightPulse Preflight flight overview in dark mode" loading="lazy"><img src="img/fp-final2.jpg" width="966" height="1549" alt="FlightPulse Preflight average holding screen in dark mode" loading="lazy"></div></a>
+  <div class="txt">
     <span class="label">GE Aviation · FlightPulse® Preflight · 2019–2020</span>
-    <h3>Putting data in the hands of pilots before they leave the gate</h3></div><div>
+    <h3>Putting data in the hands of pilots before they leave the gate</h3>
     <p>Commercial pilots make dozens of high-stakes decisions in the ninety minutes before departure, and they did not want another app. Research across fifteen interviews and a survey of a hundred and twenty-five pilots sent our first MVP back to the drawing board — and produced the pivot that got it shipped to the Qantas fleet.</p>
     <div class="facts"><span><b>5.71MM kg</b> CO₂ avoided, year one</span><span><b>6,000+</b> pilots</span><span>UX lead · research &amp; design</span></div>
     <a class="more" href="../flightpulse/index.html">Read the case study</a><span class="lock">Password required</span>
-  </div></div>
+  </div>
 </article><article class="case">
-  <a class="shot sky" href="../act-mobile/index.html" tabindex="-1" aria-hidden="true"><div class="media n3"><img src="../act-mobile/assets/contact-list.png" width="375" height="844" alt="Act! Mobile contact list" loading="lazy"><img src="../act-mobile/assets/contact-detail.png" width="375" height="844" alt="Act! Mobile contact details" loading="lazy"><img src="../act-mobile/assets/opportunities.png" width="375" height="844" alt="Act! Mobile opportunities summary" loading="lazy"></div></a>
-  <div class="txt"><div>
+  <a class="shot" href="../act-mobile/index.html" tabindex="-1" aria-hidden="true"><div class="media n3"><img src="../act-mobile/assets/contact-list.png" width="375" height="844" alt="Act! Mobile contact list" loading="lazy"><img src="../act-mobile/assets/contact-detail.png" width="375" height="844" alt="Act! Mobile contact details" loading="lazy"><img src="../act-mobile/assets/opportunities.png" width="375" height="844" alt="Act! Mobile opportunities summary" loading="lazy"></div></a>
+  <div class="txt">
     <span class="label">ACT! Mobile CRM · iOS &amp; Android</span>
-    <h3>Rebuilding a mobile CRM from the ground up</h3></div><div>
+    <h3>Rebuilding a mobile CRM from the ground up</h3>
     <p>The existing app was underperforming, and the research said the answer was a rebuild rather than another round of patches. Interviews and prototype testing settled the navigation model and pulled proximity search into the MVP — and the token-based design system built alongside it is what product and engineering keep building on a year later.</p>
     <div class="facts"><span><b>iOS + Android</b> shipped together</span><span><b>2</b> designers</span><span>Research → delivery</span></div>
     <a class="more" href="../act-mobile/index.html">Read the case study</a><span class="lock">Password required</span>
-  </div></div>
+  </div>
 </article></div>
   <div class="note"><p>All three case studies cover client or employer work and are password protected. Each page shows an open summary, and the full study is a request away — <a href="mailto:scherry.sweeney@gmail.com?subject=Portfolio%20access">email me</a> and I'll send the password.</p></div>
 </div></section>
