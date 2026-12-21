@@ -33,8 +33,7 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing
 
 nav{position:sticky;top:0;z-index:5;background:rgba(6,6,10,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{display:flex;gap:10px;align-items:center;font-weight:600;letter-spacing:-.02em;text-decoration:none}
-.logo i{width:28px;height:28px;border-radius:50%;background:var(--grad)}
+.logo{font-weight:700;font-size:clamp(21px,2.3vw,26px);line-height:1;letter-spacing:-.035em;text-decoration:none;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding:4px 0}
 nav .links{display:flex;gap:26px;align-items:center;font-size:14.5px}
 nav .links a{text-decoration:none;color:var(--ink-2)}
 .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:11px 20px;font-weight:500;font-size:15px;text-decoration:none;border:1px solid var(--line)}
@@ -58,6 +57,7 @@ nav .links a{text-decoration:none;color:var(--ink-2)}
 
 h1{font-size:clamp(48px,9.4vw,128px);line-height:.96;letter-spacing:-.055em;font-weight:600;margin:20px 0 0;text-wrap:balance}
 h1 em{font-weight:400;letter-spacing:-.03em}
+h1 .code{font-family:var(--mono);font-weight:500;letter-spacing:-.06em;color:var(--ink)}
 .hero .sub{font-size:clamp(18px,1.9vw,23px);line-height:1.45;color:var(--ink-2);max-width:40ch;margin:30px 0 0}
 .hero .ctas{display:flex;gap:10px;margin-top:34px;flex-wrap:wrap}
 .hero .meta{display:flex;gap:10px 26px;flex-wrap:wrap;margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font:13px var(--mono);color:var(--ink-3)}
@@ -124,12 +124,9 @@ p{margin:0 0 1em;max-width:64ch}
 .skill .h{display:block;font-weight:600;margin-bottom:8px}.skill p{color:var(--ink-2);font-size:15px;margin:0}
 @media (max-width:860px){.skills{grid-template-columns:1fr}}
 
-.cta{position:relative;overflow:hidden;border-radius:32px;background:rgba(10,10,18,.55);border:1px solid var(--line);color:#F4F3F8;padding:clamp(40px,7vw,96px) clamp(24px,5vw,72px);isolation:isolate}
-.cta::before{content:"";position:absolute;z-index:-1;inset:auto -10% -60% 30%;height:140%;border-radius:50%;background:radial-gradient(closest-side,rgba(160,64,184,.65),rgba(99,102,241,.35) 50%,rgba(140,150,230,.18) 75%,transparent);filter:blur(20px)}
-.cta .kick{color:#b7b5c6}
-.cta p{color:#c9c7d6}
+.cta{padding:clamp(24px,4vw,48px) 0 0;color:var(--ink)}
+.cta p{color:var(--ink-2)}
 .cta .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
-.cta .btn{border-color:rgba(255,255,255,.25)}
 .cta .btn.light{background:#fff;color:#0E0D14;border-color:#fff}
 footer{padding:36px 0 56px;font:12.5px var(--mono);color:var(--ink-3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 :focus-visible{outline:2px solid var(--violet);outline-offset:3px}
@@ -141,13 +138,13 @@ footer{padding:36px 0 56px;font:12.5px var(--mono);color:var(--ink-3);display:fl
 <div class="xbar"><span>Design exploration · C · Studio</span><a href="index.html">All options</a><a href="../index.html">Current site</a></div>
 
 <div class="sky" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><i class="s5"></i><i class="s6"></i></div>
-<nav><div class="wrap"><a class="logo" href="#top"><i></i>Scherry Sweeney</a>
+<nav><div class="wrap"><a class="logo" href="#top">Scherry Sweeney</a>
   <div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a class="btn dark" href="mailto:scherry.sweeney@gmail.com">Get in touch</a></div>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
   <span class="kick">Product Designer · B2B SaaS · 15+ years</span>
-  <h1>Bridging <em>design</em><br>and <span class="gt">engineering.</span></h1>
+  <h1>Bridging <em>design</em><br>and <span class="code">engineering.</span></h1>
   <p class="sub">Design systems, AI-driven workflows, and products that are approachable for beginners and powerful for experts.</p>
   <div class="ctas"><a class="btn dark" href="#work">See the work</a><a class="btn" href="mailto:scherry.sweeney@gmail.com">Email me</a></div>
   <div class="meta"><span>Scherry Sweeney</span><span>Philadelphia, PA</span><a href="mailto:scherry.sweeney@gmail.com">scherry.sweeney@gmail.com</a><a href="https://linkedin.com/in/scherrysweeney">LinkedIn ↗</a></div>
@@ -166,7 +163,7 @@ footer{padding:36px 0 56px;font:12.5px var(--mono);color:var(--ink-3);display:fl
     <div class="facts"><span><b>123</b> states designed</span><span><b>4</b> clickable walkthroughs</span><span>UX &amp; interaction design</span></div>
     <span class="go"><span>Read the case study<br><small>Password required</small></span><span class="arrow" aria-hidden="true">→</span></span>
   </div>
-</a><a class="tile half" href="../flightpulse/index.html">
+</a><a class="tile big" href="../flightpulse/index.html">
   <div class="img"><div class="media n2"><img src="img/fp-final1.jpg" width="1161" height="1551" alt="FlightPulse Preflight flight overview in dark mode" loading="lazy"><img src="img/fp-final2.jpg" width="966" height="1549" alt="FlightPulse Preflight average holding screen in dark mode" loading="lazy"></div></div>
   <div class="body">
     <span class="eb">GE Aviation · FlightPulse® Preflight · 2019–2020</span>
@@ -175,7 +172,7 @@ footer{padding:36px 0 56px;font:12.5px var(--mono);color:var(--ink-3);display:fl
     <div class="facts"><span><b>5.71MM kg</b> CO₂ avoided, year one</span><span><b>6,000+</b> pilots</span><span>UX lead · research &amp; design</span></div>
     <span class="go"><span>Read the case study<br><small>Password required</small></span><span class="arrow" aria-hidden="true">→</span></span>
   </div>
-</a><a class="tile half" href="../act-mobile/index.html">
+</a><a class="tile big" href="../act-mobile/index.html">
   <div class="img"><div class="media n3"><img src="../act-mobile/assets/contact-list.png" width="375" height="844" alt="Act! Mobile contact list" loading="lazy"><img src="../act-mobile/assets/contact-detail.png" width="375" height="844" alt="Act! Mobile contact details" loading="lazy"><img src="../act-mobile/assets/opportunities.png" width="375" height="844" alt="Act! Mobile opportunities summary" loading="lazy"></div></div>
   <div class="body">
     <span class="eb">ACT! Mobile CRM · iOS &amp; Android</span>
