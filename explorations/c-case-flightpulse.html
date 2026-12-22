@@ -115,8 +115,9 @@ h3{font-size:clamp(20px,1.9vw,23px);margin:0 0 8px}
 .lede{font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:var(--ink);max-width:58ch}
 section p{color:var(--ink-2)}
 strong{color:var(--ink);font-weight:600}
-em{font-family:var(--serif);font-style:italic;font-size:1.08em}
-h1 em,.foot h2 em{font-family:"Style Script",cursive;font-style:normal;font-weight:400;font-size:1.2em;letter-spacing:0;line-height:.8}
+em{font-family:inherit;font-style:normal;font-weight:500;letter-spacing:inherit;color:#C9A8F0}
+:root[data-theme="light"] em{color:#6A3FD0}
+h1 em,.foot h2 em{font-family:var(--sans);font-style:normal;font-weight:inherit;font-size:1em;letter-spacing:inherit;background:var(--name-grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
 .note{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 26px 22px 30px;margin:20px 0 0;max-width:72ch;overflow:hidden;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .note::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--name-grad)}
@@ -125,7 +126,7 @@ h1 em,.foot h2 em{font-family:"Style Script",cursive;font-style:normal;font-weig
 .note p{max-width:none}.note p:last-child{margin-bottom:0}
 
 .pull{margin:56px 0 28px;padding:0}
-.pull p{max-width:20ch!important;font:400 clamp(38px,4.6vw,62px)/1.05 "Style Script",cursive;font-style:normal;letter-spacing:-.01em;color:var(--ink);max-width:none;margin:0}
+.pull p{max-width:22ch!important;font:600 clamp(28px,3.4vw,44px)/1.12 var(--sans);font-style:normal;letter-spacing:-.035em;background:var(--name-grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone;max-width:none;margin:0}
 .pull cite{display:block;margin-top:16px;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:var(--ink-3)}
 
 .cols{display:grid;gap:16px;margin-top:28px}
