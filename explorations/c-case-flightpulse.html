@@ -7,7 +7,7 @@
 <title>FlightPulse® Preflight — Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Style+Script&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
 <style>
 
 :root{
@@ -115,9 +115,7 @@ h3{font-size:clamp(20px,1.9vw,23px);margin:0 0 8px}
 .lede{font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:var(--ink);max-width:58ch}
 section p{color:var(--ink-2)}
 strong{color:var(--ink);font-weight:600}
-em{font-family:inherit;font-style:normal;font-weight:500;letter-spacing:inherit;color:#C9A8F0}
-:root[data-theme="light"] em{color:#6A3FD0}
-h1 em,.foot h2 em{font-family:var(--sans);font-style:normal;font-weight:inherit;font-size:1em;letter-spacing:inherit;background:var(--name-grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+em{font-family:var(--serif);font-style:italic;font-size:1.08em}
 
 .note{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 26px 22px 30px;margin:20px 0 0;max-width:72ch;overflow:hidden;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .note::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--name-grad)}
@@ -126,7 +124,7 @@ h1 em,.foot h2 em{font-family:var(--sans);font-style:normal;font-weight:inherit;
 .note p{max-width:none}.note p:last-child{margin-bottom:0}
 
 .pull{margin:56px 0 28px;padding:0}
-.pull p{max-width:22ch!important;font:600 clamp(28px,3.4vw,44px)/1.12 var(--sans);font-style:normal;letter-spacing:-.035em;background:var(--name-grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone;max-width:none;margin:0}
+.pull p{max-width:20ch!important;font:400 clamp(32px,4vw,54px)/1.08 var(--serif);font-style:italic;letter-spacing:-.01em;color:var(--ink);max-width:none;margin:0}
 .pull cite{display:block;margin-top:16px;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:var(--ink-3)}
 
 .cols{display:grid;gap:16px;margin-top:28px}
@@ -147,7 +145,7 @@ ol.steps,ol.timeline{list-style:none;padding:0;margin:28px 0 0}
 ol.steps li,ol.timeline li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--line)}
 ol.timeline li{grid-template-columns:minmax(0,180px) minmax(0,1fr)}
 @media (max-width:620px){ol.timeline li{grid-template-columns:1fr;gap:4px}}
-ol.steps .n{font:500 26px/1.1 var(--mono);letter-spacing:-.02em;background:var(--name-grad);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content}
+ol.steps .n{font:400 34px/1 var(--serif);font-style:italic;background:var(--name-grad);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content}
 ol.timeline .when{font:13px/1.6 var(--mono);color:var(--ink-3);padding-top:3px}
 ol.steps .b b,ol.timeline .b b{display:block;font-weight:600;font-size:18px;letter-spacing:-.015em;margin-bottom:4px}
 ol.steps .b span,ol.timeline .b span{display:block;color:var(--ink-2);font-size:15.5px}
