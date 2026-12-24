@@ -206,39 +206,21 @@ section{padding:clamp(30px,4vw,52px) 0}
 .cta{padding-top:0}
 footer{padding:28px 0 40px}
 
-/* tie-in A: gradient accents */
-html[data-tie="a"] .kick::before{width:26px;height:3px;border-radius:3px;background:var(--name-grad)}
-html[data-tie="a"] .tile,html[data-tie="a"] .skill{position:relative}
-html[data-tie="a"] .tile::before,html[data-tie="a"] .skill::before{content:"";position:absolute;z-index:1;top:0;left:28px;width:56px;height:3px;border-radius:0 0 3px 3px;background:var(--name-grad)}
-html[data-tie="a"] .skill::before{left:24px;width:40px}
-html[data-tie="a"] .pr{border-top:0;background:linear-gradient(90deg,#7A4EDC,#A24BC8) top left/56px 2px no-repeat,linear-gradient(var(--line-2),var(--line-2)) top/100% 1px no-repeat}
-html[data-tie="a"] .roles li{border-image:linear-gradient(90deg,#7A4EDC55,#A24BC833 30%,var(--line) 60%) 1}
+/* gradient tie-ins: case study arrow buttons and capability titles */
+.go .arrow,.lt .go .arrow{background:var(--name-grad);color:#fff}
+.skill .h{display:inline-block;background:var(--name-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 
-/* tie-in B: line and node */
-html[data-tie="b"] section .kick{display:flex;width:100%}
-html[data-tie="b"] .kick::before{background:var(--name-grad)}
-html[data-tie="b"] section .kick::after{content:"";flex:1;height:12px;margin-left:10px;background:radial-gradient(circle,transparent 3.5px,#A24BC8 4px 5.5px,transparent 6px) right center/12px 12px no-repeat,linear-gradient(90deg,#7A4EDC,#A24BC8 55%,rgba(162,75,200,.12)) left center/calc(100% - 16px) 1px no-repeat}
+/* about & experience idea (?ae=1) */
+html[data-ae="1"] .roles .when{background:var(--name-grad);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content;font-weight:500}
+html[data-ae="1"] .about p strong,html[data-ae="1"] .about p b{background:var(--name-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 
-/* tie-in C: gradient shapes */
-html[data-tie="c"] .kick::before{background:var(--name-grad)}
-html[data-tie="c"] section>.wrap{position:relative}
-html[data-tie="c"] section>.wrap:not(.split)::after,html[data-tie="c"] .split>div:first-child::after{content:"";width:60px;height:60px;padding:1.5px;border-radius:50%;background:var(--name-grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
-html[data-tie="c"] section>.wrap:not(.split)::after{position:absolute;top:-4px;right:clamp(16px,4vw,44px)}
-html[data-tie="c"] .split>div:first-child::after{display:block;margin-top:clamp(22px,3vw,34px)}
-html[data-tie="c"] .lt section:nth-of-type(2)>.wrap::after{width:64px;height:32px;top:10px;border-radius:64px 64px 0 0}
-html[data-tie="c"] #about .split>div:first-child::after{width:40px;height:40px;margin-left:10px;margin-top:clamp(30px,3.6vw,42px);border-radius:6px;transform:rotate(45deg)}
-html[data-tie="c"] #experience .split>div:first-child::after{width:84px;height:34px;border-radius:999px}
-html[data-tie="c"] .lt section:nth-of-type(5)>.wrap::after{width:52px;height:52px;border-radius:14px}
-@media (max-width:600px){html[data-tie="c"] section>.wrap:not(.split)::after{transform:scale(.62);transform-origin:top right;top:-10px}}
-
-/* option switcher */
 .xbar .ties{display:inline-flex;gap:8px;align-items:center}
 .xbar .ties a{opacity:.6;text-decoration:none;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:1px 9px}
 .xbar .ties a.on{opacity:1;background:#fff;color:#000}
 </style>
 </head>
 <body>
-<script>(function(){var t='a';try{var q=new URLSearchParams(location.search).get('tie');if(/^[abc]$/.test(q))t=q}catch(e){}document.documentElement.setAttribute('data-tie',t);document.addEventListener('DOMContentLoaded',function(){var a=document.querySelector('.ties a[data-t="'+t+'"]');if(a)a.className='on'})})();</script><div class="xbar"><span>Design exploration · C · Studio · Split</span><span class="ties">Tie-in <a data-t="a" href="?tie=a">A</a><a data-t="b" href="?tie=b">B</a><a data-t="c" href="?tie=c">C</a></span><a href="index.html">All options</a><a href="../index.html">Current site</a></div>
+<script>(function(){var t='0';try{var q=new URLSearchParams(location.search).get('ae');if(q==='1')t='1'}catch(e){}document.documentElement.setAttribute('data-ae',t);document.addEventListener('DOMContentLoaded',function(){var a=document.querySelector('.ties a[data-t="'+t+'"]');if(a)a.className='on'})})();</script><div class="xbar"><span>Design exploration · C · Studio · Split</span><span class="ties">About &amp; Experience <a data-t="0" href="?ae=0">Off</a><a data-t="1" href="?ae=1">On</a></span><a href="index.html">All options</a><a href="../index.html">Current site</a></div>
 
 <div class="sky" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><i class="s5"></i><i class="s6"></i></div>
 <nav><div class="wrap"><a class="logo" href="#top">Scherry Sweeney</a>
