@@ -188,6 +188,13 @@ section{padding:clamp(30px,4vw,52px) 0}
 footer{padding:28px 0 40px}
 /* 01 02 03: upright, name gradient */
 .pr .n{font-style:normal;letter-spacing:-.04em;background:var(--name-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---- calmer pass: one gradient family (the name's purple), one soft glow, fewer accents ---- */
+.kick::before,.kicker::before,:root[data-theme="light"] .lt .kick::before,:root[data-theme="light"] .lt .kicker::before{background:var(--ink-3)}
+:root[data-theme="light"] .lt .go .arrow{background:#14183A;color:#fff}
+:root[data-theme="light"] .lt .sky i:not(.a){display:none}
+:root[data-theme="light"] .lt .sky .a{top:-14%;right:-42%;width:110vw;max-width:1500px;background:radial-gradient(closest-side,rgba(104,120,228,0.26),rgba(172,140,234,0.10) 45%,rgba(190,160,238,0.03) 70%,transparent)}
+:root[data-theme="light"] .lt .tile,:root[data-theme="light"] .lt .skill,:root[data-theme="light"] .lt .note{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}
 </style>
 </head>
 <body>
