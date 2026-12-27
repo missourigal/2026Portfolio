@@ -201,8 +201,10 @@ footer{padding:28px 0 40px}
 :root[data-theme="light"] .lt .stat.g .v,:root[data-theme="light"] .lt .gt{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink)}
 :root[data-theme="light"] .lt .day,:root[data-theme="light"] .lt .cell .role{color:var(--ink)}
 :root[data-theme="light"] .lt .note::before{background:var(--ink)}
-/* eyebrow dots: the name's purple-pink gradient, everywhere */
-.kick::before,.kicker::before,:root[data-theme="light"] .lt .kick::before,:root[data-theme="light"] .lt .kicker::before{background:linear-gradient(100deg,#7A4EDC 0%,#A24BC8 100%)}
+/* eyebrow dots: the name gradient, everywhere */
+.kick::before,.kicker::before,:root[data-theme="light"] .lt .kick::before,:root[data-theme="light"] .lt .kicker::before{background:var(--name-grad)}
+/* name + dots: blue to periwinkle, to sit with the indigo header and footer */
+:root,:root[data-theme="light"] .lt{--name-grad:linear-gradient(100deg,#4A63DA 0%,#8E9FF4 100%)}
 /* numbers in plain ink */
 .pr .n,.lt .pr .n,ol.steps .n{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink);font-style:italic;letter-spacing:-.03em}
 </style>
