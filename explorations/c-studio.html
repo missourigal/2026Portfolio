@@ -203,6 +203,27 @@ footer{padding:28px 0 40px}
 .ruled .skills{gap:0;border-top:1px solid var(--line-2);border-left:1px solid var(--line-2)}
 :root[data-theme="light"] .lt .ruled .skill,.ruled .skill{background:transparent;border:0;border-right:1px solid var(--line-2);border-bottom:1px solid var(--line-2);border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none}
 
+/* ---- Editorial-style work list: square frames, hairline rows, no cards ---- */
+:root[data-theme="light"] .lt #work .bento{gap:0;border-top:1px solid var(--line-2)}
+:root[data-theme="light"] .lt #work .tile,:root[data-theme="light"] .lt #work .tile:hover{background:transparent;border:0;border-bottom:1px solid var(--line-2);border-radius:0;box-shadow:none;transform:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:clamp(26px,3.6vw,44px) 0;gap:clamp(22px,3.4vw,44px)}
+@media (min-width:761px){:root[data-theme="light"] .lt #work .tile.big,:root[data-theme="light"] .lt #work .tile.half{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+:root[data-theme="light"] .lt #work .tile .img,:root[data-theme="light"] .lt #work .tile.big .img{background:rgba(24,18,48,.04);border:1px solid var(--line-2);border-radius:0;padding:clamp(22px,3vw,36px) 16px;min-height:clamp(220px,24vw,300px)}
+:root[data-theme="light"] .lt #work .media img{border-radius:6px;box-shadow:0 14px 30px -20px rgba(40,30,90,.55),0 0 0 1px rgba(24,18,48,.08)}
+:root[data-theme="light"] .lt #work .media.n3 img{border-radius:12px}
+:root[data-theme="light"] .lt #work .tile .body{padding:0}
+:root[data-theme="light"] .lt #work .tile.big h3{font-size:clamp(22px,2.3vw,28px)}
+:root[data-theme="light"] .lt #work .facts{gap:6px 18px;margin:4px 0 20px}
+:root[data-theme="light"] .lt #work .facts span{background:none;padding:0;border-radius:0;font:13px var(--mono);color:var(--ink-3)}
+:root[data-theme="light"] .lt #work .facts b{font-weight:500;color:var(--ink)}
+:root[data-theme="light"] .lt #work .go{margin-top:0;justify-content:flex-start;gap:8px}
+:root[data-theme="light"] .lt #work .go>span:first-child{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;color:var(--ink)}
+:root[data-theme="light"] .lt #work .go br{display:none}
+:root[data-theme="light"] .lt #work .go small{margin-left:14px;text-decoration:none;display:inline-block}
+:root[data-theme="light"] .lt #work .go .arrow{width:auto;height:auto;border-radius:0;background:none;color:var(--ink);font-size:17px}
+:root[data-theme="light"] .lt #work .tile:hover .go .arrow{transform:translateX(3px)}
+:root[data-theme="light"] .lt #work .go .arrow{transition:transform .2s ease}
+:root[data-theme="light"] .lt #work .note{border:0;border-radius:0;background:rgba(24,18,48,.04);border-left:2px solid #313570;margin-top:clamp(24px,3vw,36px);padding:20px 24px}
+
 /* ---- calmer pass: one gradient family (the name's purple), one soft glow, fewer accents ---- */
 .kick::before,.kicker::before,:root[data-theme="light"] .lt .kick::before,:root[data-theme="light"] .lt .kicker::before{background:var(--ink-3)}
 :root[data-theme="light"] .lt .go .arrow{background:#14183A;color:#fff}
