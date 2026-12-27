@@ -214,7 +214,12 @@ section{padding:clamp(32px,4.4vw,58px) 0}
 /* eyebrow dots: the name gradient, everywhere */
 .kick::before,.kicker::before,:root[data-theme="light"] .lt .kick::before,:root[data-theme="light"] .lt .kicker::before{background:var(--name-grad)}
 /* name + dots: blue to periwinkle, to sit with the indigo header and footer */
-:root,:root[data-theme="light"] .lt{--name-grad:linear-gradient(100deg,#4A63DA 0%,#8E9FF4 100%)}
+:root,:root[data-theme="light"] .lt{--name-grad:linear-gradient(100deg,#3247C2 0%,#6F82E8 100%)}
+/* glass treatment: top sheen + thin light edge */
+.logo{background:linear-gradient(180deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.06) 48%,rgba(255,255,255,0) 52%),var(--name-grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.7px rgba(205,215,255,.55)}
+.kick::before,.kicker::before,:root[data-theme="light"] .lt .kick::before,:root[data-theme="light"] .lt .kicker::before{width:9px;height:9px;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.75) 0 16%,rgba(255,255,255,0) 46%),var(--name-grad);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 1px 3px rgba(12,16,48,.35)}
+/* case study hero: all four stats in the gradient */
+.hero .stat .v{background:var(--name-grad);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content;max-width:100%}
 /* numbers in plain ink */
 .pr .n,.lt .pr .n,ol.steps .n{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink);font-style:italic;letter-spacing:-.03em}
 </style>
