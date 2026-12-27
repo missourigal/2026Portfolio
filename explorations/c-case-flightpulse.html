@@ -210,11 +210,11 @@ section{padding:clamp(32px,4.4vw,58px) 0}
 /* case study white area: everything in ink */
 :root[data-theme="light"] .lt .stat.g .v,:root[data-theme="light"] .lt .gt{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink)}
 :root[data-theme="light"] .lt .day,:root[data-theme="light"] .lt .cell .role{color:var(--ink)}
-:root[data-theme="light"] .lt .note::before{background:var(--ink)}
+:root[data-theme="light"] .lt .note::before,:root[data-theme="light"] .lt .note.amber::before{background:linear-gradient(180deg,#ABAEE0 0%,#777BB5 20%,#494D8F 35%,#363D7E 47%,#2C2F64 68%,#212246 100%)}
 /* eyebrow dots: the name gradient, everywhere */
 .kick::before,.kicker::before,:root[data-theme="light"] .lt .kick::before,:root[data-theme="light"] .lt .kicker::before{background:var(--name-grad)}
 /* name + dots: blue to periwinkle, to sit with the indigo header and footer */
-:root,:root[data-theme="light"] .lt{--name-grad:linear-gradient(100deg,#0B1140 0%,#141D63 50%,#2E3C9E 80%,#6874D8 100%)}
+:root,:root[data-theme="light"] .lt{--name-grad:linear-gradient(90deg,#ABAEE0 0%,#777BB5 20%,#494D8F 35%,#363D7E 47%,#2C2F64 68%,#212246 100%)}
 /* glass treatment: top sheen + thin light edge */
 .logo{background:var(--name-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .kick::before,.kicker::before,:root[data-theme="light"] .lt .kick::before,:root[data-theme="light"] .lt .kicker::before{width:9px;height:9px;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.75) 0 16%,rgba(255,255,255,0) 46%),var(--name-grad);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 1px 3px rgba(12,16,48,.35)}
