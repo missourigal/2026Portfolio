@@ -197,6 +197,12 @@ footer{padding:28px 0 40px}
 :root[data-theme="light"] .lt .tile,:root[data-theme="light"] .lt .skill,:root[data-theme="light"] .lt .note{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}
 /* footer glow matches the header glow (indigo, no pink) */
 .sky .s6{background:radial-gradient(closest-side,rgba(88,96,200,.75),rgba(52,58,140,.38) 55%,transparent)}
+/* case study white area: everything in ink */
+:root[data-theme="light"] .lt .stat.g .v,:root[data-theme="light"] .lt .gt{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink)}
+:root[data-theme="light"] .lt .day,:root[data-theme="light"] .lt .cell .role{color:var(--ink)}
+:root[data-theme="light"] .lt .note::before{background:var(--ink)}
+/* eyebrow dots: the name's purple-pink gradient, everywhere */
+.kick::before,.kicker::before,:root[data-theme="light"] .lt .kick::before,:root[data-theme="light"] .lt .kicker::before{background:linear-gradient(100deg,#7A4EDC 0%,#A24BC8 100%)}
 /* numbers in plain ink */
 .pr .n,.lt .pr .n,ol.steps .n{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink);font-style:normal;letter-spacing:-.04em}
 </style>
