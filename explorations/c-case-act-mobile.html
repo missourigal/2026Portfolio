@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Rebuilding ACT!'s Mobile App — Scherry Sweeney</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;1,14..32,300;1,14..32,400;1,14..32,500;1,14..32,600&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+
+:root{
+  color-scheme:dark;
+  --bg:#06060A; --card:rgba(255,255,255,.035); --card-solid:#0F0F17; --ink:#F5F4FA; --ink-2:#B9B8CC; --ink-3:#8B8AA3;
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --name-grad:linear-gradient(100deg,#7A4EDC 0%,#A24BC8 100%);
+  --violet:#A78BFA; --indigo:#6366F1;
+  --grad:linear-gradient(100deg,#8E9BF2 0%,#A78BFA 40%,#C26BE0 78%,#D98AF0 100%);
+  --sans:"Geist","Inter",system-ui,sans-serif; --serif:"Instrument Serif",Georgia,serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;position:relative;isolation:isolate;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
+.xbar{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 16px;background:#000;border-bottom:1px solid var(--line);color:#c9c7d6;font:12px/1.4 var(--mono)}
+.xbar a{color:#fff}
+em,.it{font-family:"Inter",var(--sans);font-style:italic;font-weight:inherit;letter-spacing:-.04em}
+p em,.lede em{letter-spacing:0}
+h1 em,h2 em{font-weight:300}
+.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kick{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);display:inline-flex;align-items:center;gap:8px}
+.kick::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--grad)}
+
+nav{position:sticky;top:0;z-index:5;background:rgba(6,6,10,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:700;font-size:clamp(25px,3vw,34px);line-height:1;letter-spacing:-.035em;text-decoration:none;background:var(--name-grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding:4px 0}
+nav .links{display:flex;gap:26px;align-items:center;font-size:14.5px}
+nav .links a{text-decoration:none;color:var(--ink-2)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:11px 20px;font-weight:500;font-size:15px;text-decoration:none;border:1px solid var(--line)}
+.btn.dark{background:#fff;color:#0A0A10;border-color:#fff}
+.btn:not(.dark):not(.light){background:rgba(255,255,255,.04);color:var(--ink);border-color:var(--line-2)}
+.btn:hover{filter:brightness(1.08)}
+@media (max-width:760px){nav .links a:not(.btn){display:none}nav .links{gap:8px}}
+.logo,.btn{white-space:nowrap}
+@media (max-width:440px){.logo{font-size:21px}nav .btn{padding:10px 14px;font-size:14px}.theme{width:38px;height:38px}}
+
+/* spotlights: several soft glows spread down the page, like the AI Studio screen */
+.sky{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.sky i{position:absolute;border-radius:50%;filter:blur(40px);opacity:.9}
+.sky .s1{top:-420px;right:-14%;width:72vw;max-width:1040px;aspect-ratio:1;background:radial-gradient(closest-side,rgba(88,96,200,.75),rgba(52,58,140,.38) 55%,transparent)}
+.sky .s2{top:420px;left:-22%;width:62vw;max-width:860px;aspect-ratio:1;background:radial-gradient(closest-side,rgba(150,62,190,.6),rgba(96,42,150,.26) 55%,transparent)}
+.sky .s3{top:22%;right:-18%;width:58vw;max-width:800px;aspect-ratio:1;background:radial-gradient(closest-side,rgba(140,150,235,.45),rgba(70,80,175,.2) 55%,transparent)}
+.sky .s4{top:43%;left:-18%;width:62vw;max-width:860px;aspect-ratio:1;background:radial-gradient(closest-side,rgba(70,78,170,.6),rgba(44,48,120,.26) 55%,transparent)}
+.sky .s5{top:60%;right:-14%;width:58vw;max-width:800px;aspect-ratio:1;background:radial-gradient(closest-side,rgba(168,66,192,.52),rgba(104,52,156,.24) 55%,transparent)}
+.sky .s6{top:auto;bottom:-380px;left:5%;width:95vw;max-width:1300px;aspect-ratio:1;background:radial-gradient(closest-side,rgba(165,70,200,.62),rgba(130,120,230,.3) 50%,transparent)}
+
+/* theme switch button */
+.theme{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-2);background:transparent;color:var(--ink);cursor:pointer;padding:0}
+.theme svg{width:18px;height:18px}
+.theme .moon{display:none}
+:root[data-theme="light"] .theme .sun{display:none}
+:root[data-theme="light"] .theme .moon{display:block}
+
+/* light version: the same page inverted */
+:root[data-theme="light"] .lt{
+  color-scheme:light;
+  --bg:#F7F6FB; --card:rgba(255,255,255,.62); --card-solid:#FFFFFF; --ink:#0E0D14; --ink-2:#4B4A5C; --ink-3:#6F6D84;
+  --line:rgba(24,18,48,.10); --line-2:rgba(24,18,48,.18);
+  --name-grad:linear-gradient(100deg,#6A3FD0 0%,#A23FB8 100%);
+  --violet:#6A3FD0;
+}
+:root[data-theme="light"] .lt .tile .img{background:rgba(24,18,48,.03)}
+:root[data-theme="light"] .lt .media img{box-shadow:0 18px 40px -22px rgba(40,30,90,0.60),0 0 0 1px rgba(24,18,48,.08)}
+:root[data-theme="light"] .lt .tile:hover{box-shadow:0 30px 60px -30px rgba(106,63,208,.35)}
+:root[data-theme="light"] .lt .facts span{background:rgba(24,18,48,.05)}
+:root[data-theme="light"] .lt .go .arrow{background:#0E0D14;color:#fff}
+
+
+/* case study (Studio) */
+:root{--paper:#06060A;--rose:#F08AA8;--card-in:rgba(255,255,255,.06)}
+.sky .s1{top:-420px}.sky .s2{top:900px}.sky .s3{top:16%}.sky .s4{top:34%}.sky .s5{top:52%}
+.sky .s7{top:70%;right:-16%;width:60vw;max-width:820px;aspect-ratio:1;background:radial-gradient(closest-side,rgba(88,96,200,.55),rgba(52,58,140,.26) 55%,transparent)}
+.sky .s8{top:86%;left:-18%;width:60vw;max-width:820px;aspect-ratio:1;background:radial-gradient(closest-side,rgba(150,62,190,.5),rgba(96,42,150,.22) 55%,transparent)}
+.hero{padding:clamp(56px,10vw,120px) 0 clamp(48px,7vw,88px)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:20px}
+.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--name-grad)}
+h1{font-size:clamp(42px,7vw,92px);line-height:.98;letter-spacing:-.05em;font-weight:600;margin:0;max-width:15ch;text-wrap:balance}
+h1 em{font-weight:300;letter-spacing:-.04em}
+.hero .sub{font-size:clamp(18px,1.8vw,22px);line-height:1.45;color:var(--ink-2);max-width:44ch;margin:28px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font:13px/1.5 var(--mono);color:var(--ink-3)}
+.meta b{color:var(--ink);font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:32px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.stat .v{display:block;font:600 clamp(28px,3vw,40px)/1 var(--sans);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.stat.g .v{background:var(--name-grad);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content;max-width:100%}
+.stat .k{display:block;margin-top:10px;font-size:13.5px;line-height:1.4;color:var(--ink-2)}
+
+section{padding:clamp(56px,8vw,104px) 0}
+section h2{max-width:20ch;margin-bottom:24px}
+h3{font-size:clamp(20px,1.9vw,23px);margin:0 0 8px}
+.lede{font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:var(--ink);max-width:58ch}
+section p{color:var(--ink-2)}
+strong{color:var(--ink);font-weight:600}
+em{font-family:"Inter",var(--sans);font-style:italic;font-size:1em}
+p em,li em{letter-spacing:0}
+h1 em,h2 em{letter-spacing:-.04em;font-weight:300}
+
+.note{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 26px 22px 30px;margin:20px 0 0;max-width:72ch;overflow:hidden;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.note::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--name-grad)}
+.note.amber::before{background:rgba(255,255,255,.35)}
+.note .lbl{display:block;font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
+.note p{max-width:none}.note p:last-child{margin-bottom:0}
+
+.pull{margin:56px 0 28px;padding:0}
+.pull p{max-width:22ch!important;font:300 clamp(28px,3.4vw,44px)/1.12 "Inter",var(--sans);font-style:italic;letter-spacing:-.035em;color:var(--ink);max-width:none;margin:0}
+.pull cite{display:block;margin-top:16px;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:var(--ink-3)}
+
+.cols{display:grid;gap:16px;margin-top:28px}
+.cols.two{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.cols.three{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.cols>div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.cols p{font-size:15.5px}
+.day{display:block;font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#C9A8F0;margin-bottom:8px}
+
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:24px}
+.cell{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 24px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.cell .who{display:block;font-weight:600;font-size:20px;letter-spacing:-.02em}
+.cell .role{display:block;font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#C9A8F0;margin:6px 0 10px}
+.cell h3{font-size:18px}
+.cell p{margin:0;font-size:15px;max-width:none}
+
+ol.steps,ol.timeline{list-style:none;padding:0;margin:28px 0 0}
+ol.steps li,ol.timeline li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+ol.timeline li{grid-template-columns:minmax(0,180px) minmax(0,1fr)}
+@media (max-width:620px){ol.timeline li{grid-template-columns:1fr;gap:4px}}
+ol.steps .n{font:400 30px/1 "Inter",var(--sans);font-style:italic;letter-spacing:-.03em;background:var(--name-grad);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content}
+ol.timeline .when{font:13px/1.6 var(--mono);color:var(--ink-3);padding-top:3px}
+ol.steps .b b,ol.timeline .b b{display:block;font-weight:600;font-size:18px;letter-spacing:-.015em;margin-bottom:4px}
+ol.steps .b span,ol.timeline .b span{display:block;color:var(--ink-2);font-size:15.5px}
+
+.figs{display:grid;gap:16px;margin-top:28px}
+.fig{margin:28px 0 0}.figs .fig{margin:0}
+.fig a{display:block;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:22px;padding:clamp(10px,1.6vw,18px)}
+.fig img{width:100%;height:auto;display:block;border-radius:12px}
+.fig figcaption{font-size:13.5px;color:var(--ink-3);margin-top:10px;max-width:none}
+
+section:has(#gate-wrap[style*="none"]){display:none}
+#gate-wrap .note{max-width:none}
+#gate-wrap input{background:rgba(255,255,255,.06)!important;border:1px solid var(--line-2)!important;border-radius:999px!important;padding:.7rem 1.1rem!important;font-family:var(--sans)!important}
+#gate-wrap button{background:#fff!important;color:#0A0A10!important;border-color:#fff!important;border-radius:999px!important;padding:.7rem 1.4rem!important;font-family:var(--sans)!important;font-weight:500}
+
+.foot{padding:clamp(56px,8vw,104px) 0 48px}
+.foot h2{font-size:clamp(34px,5vw,64px);line-height:1;letter-spacing:-.045em;font-weight:600;margin:0;max-width:14ch}
+.foot .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.foot .btn.light{background:#fff;color:#0A0A10;border-color:#fff}
+.foot small{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:64px;font:12.5px var(--mono);color:var(--ink-3)}
+:root[data-theme="light"] .lt{--paper:#F7F6FB;--rose:#B4325A}
+:root[data-theme="light"] .lt .day,:root[data-theme="light"] .lt .cell .role{color:#6A3FD0}
+:root[data-theme="light"] .lt .note.amber::before{background:rgba(24,18,48,.25)}
+:root[data-theme="light"] .lt .fig a{background:rgba(255,255,255,.6)}
+:root[data-theme="light"] .lt .fig img{box-shadow:0 0 0 1px rgba(24,18,48,.06)}
+:root[data-theme="light"] .lt #gate-wrap input{background:#fff!important}
+:root[data-theme="light"] .lt #gate-wrap button{background:#0E0D14!important;color:#fff!important;border-color:#0E0D14!important}
+
+h2{font-size:clamp(32px,4.4vw,56px);line-height:1.02;letter-spacing:-.045em;font-weight:600;margin:0;text-wrap:balance}
+
+
+/* ---- light theme = split: dark hero and contact, light middle band ---- */
+.lt{position:relative;isolation:isolate}
+.lt>.sky{display:none}
+:root[data-theme="light"] .lt{background:var(--bg);color:var(--ink);overflow:hidden}
+:root[data-theme="light"] .lt>.sky{display:block}
+:root[data-theme="light"] .lt .sky i{opacity:1}
+:root[data-theme="light"] .lt .sky .a{top:-12%;right:-48%;width:130vw;max-width:1750px;aspect-ratio:1;background:radial-gradient(closest-side,rgba(28,36,132,0.44),rgba(28,36,132,0.19) 45%,rgba(28,36,132,0.06) 70%,transparent)}
+:root[data-theme="light"] .lt .sky .b{top:12%;left:-55%;width:130vw;max-width:1750px;aspect-ratio:1;background:radial-gradient(closest-side,rgba(150,62,195,0.32),rgba(192,92,206,0.14) 45%,rgba(192,92,206,0.04) 70%,transparent)}
+:root[data-theme="light"] .lt .sky .c{top:38%;right:-52%;width:130vw;max-width:1750px;aspect-ratio:1;background:radial-gradient(closest-side,rgba(104,120,228,0.36),rgba(172,140,234,0.17) 45%,rgba(190,160,238,0.06) 70%,transparent)}
+:root[data-theme="light"] .lt .sky .d{top:62%;left:-50%;width:130vw;max-width:1750px;aspect-ratio:1;background:radial-gradient(closest-side,rgba(165,70,200,0.32),rgba(130,120,230,0.15) 45%,rgba(130,120,230,0.05) 70%,transparent)}
+:root[data-theme="light"] .lt .btn:not(.dark):not(.light){background:rgba(255,255,255,.6);color:var(--ink);border-color:var(--line-2)}
+:root[data-theme="light"] .lt{--accent-grad:linear-gradient(100deg,#090B22 0%,#232A7A 45%,#5A66D6 100%)}
+:root[data-theme="light"] .lt .go .arrow{background:var(--accent-grad);color:#fff}
+:root[data-theme="light"] .lt .kick::before,:root[data-theme="light"] .lt .kicker::before{background:var(--accent-grad)}
+
+:root[data-theme="light"] body>.sky i:not(.s1):not(.s6){display:none}
+/* the case study is long: six washes spaced down the band, pulled in closer */
+:root[data-theme="light"] .lt .sky i{width:115vw;max-width:1500px}
+:root[data-theme="light"] .lt .sky .a{top:-3%;right:-34%}
+:root[data-theme="light"] .lt .sky .b{top:12%;left:-40%}
+:root[data-theme="light"] .lt .sky .c{top:28%;right:-36%}
+:root[data-theme="light"] .lt .sky .d{top:44%;left:-38%}
+:root[data-theme="light"] .lt .sky .e{top:60%;right:-34%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(28,36,132,0.40),rgba(28,36,132,0.17) 45%,rgba(28,36,132,0.05) 70%,transparent)}
+:root[data-theme="light"] .lt .sky .f{top:76%;left:-40%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(150,62,195,0.30),rgba(192,92,206,0.13) 45%,rgba(192,92,206,0.04) 70%,transparent)}
+/* tighter rhythm (both themes) */
+section{padding:clamp(32px,4.4vw,58px) 0}
+.hero{padding:clamp(48px,8vw,100px) 0 clamp(40px,5.5vw,68px)}
+.lt{padding-top:clamp(12px,2vw,24px);padding-bottom:clamp(12px,2vw,24px)}
+.foot{padding:clamp(44px,6vw,80px) 0 40px}
+.foot small{margin-top:44px}
+
+/* ---- calmer pass: one gradient family (the name's purple), one soft glow, fewer accents ---- */
+.kick::before,.kicker::before,:root[data-theme="light"] .lt .kick::before,:root[data-theme="light"] .lt .kicker::before{background:var(--ink-3)}
+:root[data-theme="light"] .lt .go .arrow{background:#14183A;color:#fff}
+:root[data-theme="light"] .lt .sky i:not(.a){display:none}
+:root[data-theme="light"] .lt .sky .a{top:-14%;right:-42%;width:110vw;max-width:1500px;background:radial-gradient(closest-side,rgba(104,120,228,0.26),rgba(172,140,234,0.10) 45%,rgba(190,160,238,0.03) 70%,transparent)}
+:root[data-theme="light"] .lt .tile,:root[data-theme="light"] .lt .skill,:root[data-theme="light"] .lt .note{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}
+/* footer glow matches the header glow (indigo, no pink) */
+.sky .s6{background:radial-gradient(closest-side,rgba(88,96,200,.75),rgba(52,58,140,.38) 55%,transparent)}
+/* case study white area: everything in ink */
+:root[data-theme="light"] .lt .stat.g .v,:root[data-theme="light"] .lt .gt{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink)}
+:root[data-theme="light"] .lt .day,:root[data-theme="light"] .lt .cell .role{color:var(--ink)}
+:root[data-theme="light"] .lt .note::before,:root[data-theme="light"] .lt .note.amber::before{background:#313570}
+/* eyebrow dots: the name gradient, everywhere */
+.kick::before,.kicker::before,:root[data-theme="light"] .lt .kick::before,:root[data-theme="light"] .lt .kicker::before{background:var(--name-grad)}
+/* name + dots: blue to periwinkle, to sit with the indigo header and footer */
+:root,:root[data-theme="light"] .lt{--name-grad:linear-gradient(90deg,#ABAEE0 0%,#777BB5 20%,#494D8F 35%,#363D7E 47%,#2C2F64 68%,#212246 100%)}
+/* glass treatment: top sheen + thin light edge */
+.logo{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#313570;-webkit-text-stroke:0}
+.kick::before,.kicker::before,:root[data-theme="light"] .lt .kick::before,:root[data-theme="light"] .lt .kicker::before{width:8px;height:8px;background:#313570;box-shadow:none}
+/* case study hero: all four stats in the gradient */
+.hero .stat .v{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff;width:max-content;max-width:100%}
+/* numbers in plain ink */
+.pr .n,.lt .pr .n,ol.steps .n{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink);font-style:italic;letter-spacing:-.03em}
+
+/* ---- components from the QuickBooks and Act! Mobile case studies ---- */
+.wide{max-width:1480px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
+figure{margin:0}
+figure.shot{margin:28px 0 0;min-width:0}
+.shot-hold{position:relative;width:100%;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 18px 40px -26px rgba(20,24,58,.45)}
+.shot-hold iframe{width:1240px;border:0;display:block;transform-origin:top left;background:transparent}
+figure.shot figcaption{font-size:14.5px;color:var(--ink-2);margin-top:12px;max-width:74ch;line-height:1.55}
+figure.shot figcaption .kick,.split .words .kick{display:flex;margin-bottom:6px}
+figure.shot .src{display:block;margin-top:6px;font:12px var(--mono);color:var(--ink-3)}
+.pairshots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:24px}
+.pairshots figure.shot{margin-top:0}
+.split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,3.5vw,48px);align-items:start;margin-top:28px}
+.split.flip{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.split.flip>.words{order:2}
+.split.flip>figure.shot{order:1}
+@media (max-width:900px){.split,.split.flip{grid-template-columns:1fr}.split.flip>.words{order:0}.split.flip>figure.shot{order:1}}
+.split .words{padding-top:2px}
+.split .words h3{font-size:20px;margin-bottom:10px}
+.split .words p{max-width:46ch;font-size:15.5px}
+.split figure.shot{margin-top:0}
+.threeup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.threeup>figure.shot{margin-top:0}
+@media (max-width:920px){.threeup{grid-template-columns:1fr}}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:12px;margin-top:28px}
+.person{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 24px}
+.person .who{display:block;font-weight:600;font-size:18px;letter-spacing:-.015em}
+.person .role{display:block;font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:6px 0 10px}
+.person p{margin:0;font-size:15px;color:var(--ink-2);line-height:1.5;max-width:none}
+a.go{display:inline-block;margin-top:14px;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:2px}
+a.go:hover{border-bottom-color:var(--ink)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:16px;margin-top:24px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:480px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+tr:last-child td{border-bottom:0}
+td.g{color:var(--ink);font-weight:600}
+.note.full{max-width:none}
+.pull:not(:has(p)){font:300 clamp(26px,3vw,40px)/1.15 "Inter",var(--sans);font-style:italic;letter-spacing:-.03em;color:var(--ink);max-width:26ch}
+.pull.wide-quote{max-width:30ch;margin:48px 0 0}
+/* Act! Mobile */
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:clamp(14px,2vw,24px);margin-top:28px}
+.phones img,.split>img{width:100%;height:auto;border-radius:18px;background:#fff;box-shadow:0 18px 40px -24px rgba(20,24,58,.5),0 0 0 1px rgba(24,18,48,.08)}
+.phones figcaption{font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-top:10px}
+.split:has(>img){grid-template-columns:minmax(0,220px) minmax(0,1fr)}
+@media (max-width:760px){.split:has(>img){grid-template-columns:1fr}.split>img{max-width:220px}}
+.tokens{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px;margin-top:28px}
+.token{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 24px}
+.token .step{display:block;font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
+.token code{display:block;font:500 14px var(--mono);color:#313570;margin-bottom:8px;word-break:break-all}
+.token p{margin:0;font-size:15px;color:var(--ink-2);max-width:none}
+code.inline{font-family:var(--mono);font-size:.88em;color:#313570}
+/* placeholders still to fill in */
+.stat.todo .v{color:#F2C36B}
+a.go.todo{color:#9A6B12;border-bottom-color:currentColor}
+</style>
+</head>
+<body>
+<div class="xbar"><span>Design exploration · C · Studio · Case study · Act! Mobile</span><a href="index.html">All options</a><a href="../index.html">Current site</a></div>
+
+<div class="sky" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><i class="s5"></i><i class="s7"></i><i class="s8"></i><i class="s6"></i></div>
+<nav><div class="wrap"><a class="logo" href="c-studio.html">Scherry Sweeney</a>
+  <div class="links"><a href="c-studio.html#work">Work</a><a href="c-studio.html#about">About</a><a href="c-studio.html#experience">Experience</a><a class="btn dark" href="mailto:scherry.sweeney@gmail.com">Get in touch</a></div>
+</div></nav>
+<header class="hero"><div class="wrap">
+  <span class="kicker">Design case study · ACT! Mobile CRM</span>
+  <h1>Rebuilding ACT!'s mobile app, <em>from the ground up</em></h1>
+  <p class="sub">A research-led rebuild of a struggling mobile CRM, paired with a
+  design system built to outlast the launch.</p>
+  <div class="meta">
+    <span><b>UX &amp; Interaction Design</b> · Scherry Sweeney</span>
+    <span>Director of UX, ACT! (Swiftpage)</span>
+    <span>Concept → delivery, ongoing</span>
+  </div>
+
+  <div class="stats">
+    <div class="stat todo"><span class="v">[X.X★]</span><span class="k">App Store rating — add current combined iOS/Android figure</span></div>
+    <div class="stat g"><span class="v">2</span><span class="k">designers on the team — myself plus one junior UI designer</span></div>
+    <div class="stat g"><span class="v">iOS + Android</span><span class="k">shipped simultaneously on both platforms</span></div>
+    <div class="stat todo"><span class="v">[X]</span><span class="k">features shipped post-launch straight from the feedback loop — add count</span></div>
+  </div>
+</div></header>
+
+<div class="lt"><div class="sky" aria-hidden="true"><i class="a"></i></div>
+
+
+<section><div class="wrap">
+  <span class="kicker">01 · Starting with why</span>
+  <h2>Diagnose it first, then decide what to build</h2>
+  <p class="lede">ACT!'s existing mobile app was underperforming, but rather than assume we
+  knew why, I ran a research shareout to diagnose the actual causes.</p>
+
+  <p>That research became the case I brought to leadership: the right move wasn't another
+  round of patches on a weak foundation. It was a rebuild. Getting that decision right
+  mattered more than any single screen that followed — a rebuild is expensive to reverse,
+  so the research had to hold up.</p>
+
+  <p>I interviewed 5 existing mobile users to ground the rebuild in real behaviour, then
+  validated direction through wireframes and a clickable prototype before committing to
+  build. <strong>Two decisions came directly out of that testing:</strong> bottom navigation
+  over a side slide-out menu, once testing showed it was faster for one-handed, on-the-go
+  use; and pulling proximity search — nearby-contact lookup — into the MVP itself, after
+  testing showed it was the single feature most likely to drive adoption.</p>
+
+  <a class="go todo" href="#">[ Add link: wireframes &amp; prototype, Figma ]</a>
+
+  <p class="lede" style="margin-top:2.4rem">The rest of this case study covers what came out
+  of that: the shipped screens, the token-based design system built alongside them, why that
+  system speeds up both engineering and our AI-driven workflow, and the post-launch feedback
+  loop that has been setting the roadmap for the year since.</p>
+</div></section>
+
+<section><div class="wrap" id="gate-wrap">
+  <div class="note" style="max-width:none">
+    <span class="lbl">Full case study — password protected</span>
+    <p style="margin-bottom:1rem">The screens, the design system and the post-launch detail
+    are gated, in keeping with the rest of this portfolio. If you have the password, enter it
+    below — otherwise, get in touch and I'll share it.</p>
+    <form id="gate-form" autocomplete="off" style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
+      <input type="password" id="gate-password" placeholder="Password" style="font:inherit;padding:.55rem .8rem;border:1px solid var(--ink-3);border-radius:6px;min-width:220px;background:var(--card);color:inherit">
+      <button type="submit" style="font:inherit;padding:.55rem 1.1rem;border:1px solid var(--ink);border-radius:6px;background:var(--ink);color:var(--paper);cursor:pointer">Unlock</button>
+    </form>
+    <p id="gate-error" style="display:none;color:var(--rose);margin:.6rem 0 0">That password didn't match — try again.</p>
+  </div>
+</div></section>
+
+<div id="gated-content" style="display:none">
+
+<section><div class="wrap">
+  <span class="kicker">02 · The work</span>
+  <h2>Owning it end to end</h2>
+  <p class="lede">Research, information architecture, interaction design and visual design —
+  then working alongside engineering through implementation.</p>
+
+  <p>Contact lists and detail views, filtering and proximity search, calendar and
+  opportunities, activities, notes, and the secondary-contacts work now underway. No
+  hand-off gaps, and no version of the product that existed only as a spec.</p>
+
+  <div class="phones">
+    <figure>
+      <img src="../act-mobile/assets/contact-list.png" alt="ACT! mobile contact list, alphabetized with quick-action icons for message, email, call, and location">
+      <figcaption>Contact list</figcaption>
+    </figure>
+    <figure>
+      <img src="../act-mobile/assets/contact-detail.png" alt="ACT! mobile contact detail screen showing contact info, tags, and activity history">
+      <figcaption>Contact detail</figcaption>
+    </figure>
+    <figure>
+      <img src="../act-mobile/assets/proximity-search.png" alt="ACT! mobile proximity search map showing nearby contacts within a set radius">
+      <figcaption>Proximity search</figcaption>
+    </figure>
+    <figure>
+      <img src="../act-mobile/assets/opportunities.png" alt="ACT! mobile Opportunities summary screen showing open count, forecasted value, and won-vs-lost rate">
+      <figcaption>Opportunities</figcaption>
+    </figure>
+    <figure>
+      <img src="../act-mobile/assets/calendar.png" alt="ACT! mobile monthly calendar view with color-coded appointments and calls">
+      <figcaption>Calendar</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="kicker">03 · The system</span>
+  <h2>A system, not a one-off</h2>
+  <p class="lede">Rather than design the app as an isolated project, I built a token-based
+  design system alongside it, documented down to the CSS custom property.</p>
+
+  <p>Every colour, spacing value and type size traces back to a primitive token, mapped
+  through a semantic layer into what engineers actually reference in code.</p>
+
+  <div class="tokens">
+    <div class="token">
+      <span class="step">Primitive</span>
+      <code>--color-ocean-blue</code>
+      <p>#00558F — one named value in the brand palette, with no meaning attached yet.</p>
+    </div>
+    <div class="token">
+      <span class="step">Semantic</span>
+      <code>--ion-color-primary</code>
+      <p>Mapped to a purpose — CTAs, active states, links — so intent survives a future palette change.</p>
+    </div>
+    <div class="token">
+      <span class="step">Component</span>
+      <code>ion-button</code>
+      <p>What engineers reference directly, on a component library built on Ionic.</p>
+    </div>
+  </div>
+
+  <p style="margin-top:1.8rem">The same discipline runs through spacing (a 4px grid, from
+  <code class="inline">--space-0</code> to <code class="inline">--space-9</code>), type
+  scale, radii and elevation — plus parallel token sets for light and dark mode. That
+  structure means the system doesn't just describe how the app looked at launch; it's the
+  foundation product and engineering keep building on as the app grows.</p>
+
+  <p>The system lives as a fully documented Figma library alongside the code tokens —
+  components, states and usage guidance that designers, engineers and AI tools can all
+  reference the same way.</p>
+
+  <a class="go todo" href="#">[ Add link: mobile design system, Figma ]</a>
+</div></section>
+
+<section><div class="wrap">
+  <span class="kicker">04 · Why it matters</span>
+  <h2>The system pays off twice</h2>
+  <p class="lede">A documented, token-based system speeds up development whether a human or
+  an AI agent is doing the building.</p>
+
+  <p>Engineers get one source of truth instead of guessing at a colour or spacing value.
+  Our AI-driven BMAD workflow gets the same structure to generate and stress-test concepts
+  against, so what it produces already matches the system instead of needing to be
+  reconciled with it afterwards.</p>
+
+  <p>In practice that means less rework in both directions: fewer "which version is
+  correct" conversations with engineering, and less cleanup after an AI-generated first
+  pass. <strong>The system is the reason both loops move faster</strong>, not just the AI
+  workflow on its own.</p>
+</div></section>
+
+<section><div class="wrap">
+  <span class="kicker">05 · After launch</span>
+  <h2>What changed for users</h2>
+  <p class="lede">Reviews consistently cite fast performance, ease of use and synchronised
+  contacts between the cloud app and phone — with proximity search and on-the-go contact
+  retrieval called out as standouts.</p>
+
+  <p>But the deeper pattern is what happens after launch. The app has a built-in feedback
+  mechanism, and it directly drives the roadmap. Proximity search filtering and a
+  business-card scanner both shipped this way. None of it was on the original launch plan;
+  users asked, and we built.</p>
+
+  <blockquote class="pull">
+    <p>"Excellent program. Works like one expects with today's technology. Been using ACT
+    since 1998 and dreaming of a way to have synchronized contacts on my cell... This one
+    does it."</p>
+    <cite>App Store review</cite>
+  </blockquote>
+
+  <p>That appetite for a fully synced experience pointed to the next step: importing
+  contacts directly from a phone's native address book into ACT!, instead of manual
+  re-entry.</p>
+
+  <div class="split">
+    <img src="../act-mobile/assets/layout-designer.png" alt="ACT! mobile Layout Designer screen, letting users reorder and customize fields on their contact form">
+    <div class="words">
+      <span class="kick">Layout Designer</span>
+      <p>Users reorder, remove or add fields on their own contact form, drag-and-drop, right
+      from the app — built after user testing surfaced how differently teams actually work.</p>
+    </div>
+  </div>
+
+  <div class="note amber">
+    <span class="lbl">To add</span>
+    <p>The specific feedback item(s) or quote that drove Layout Designer, so it ties to its
+    evidence the same way the quotes above and below do.</p>
+  </div>
+
+  <blockquote class="pull">
+    <p>"Fast as a cat. Only thing missing is secondary contacts. If that is added it will
+    turn a four star into a five star... Otherwise, nice job."</p>
+    <cite>App Store review · 4 stars</cite>
+  </blockquote>
+
+  <p>That gap is closing: secondary contacts is currently in development, the next feature
+  moving through the same feedback-driven pipeline. It isn't a one-off fix; it's the system
+  working as designed.</p>
+</div></section>
+
+</div><!-- /gated-content -->
+
+</div><!-- /lt -->
+<div class="foot"><div class="wrap">
+  <span class="kicker">Get in touch</span>
+  <h2>Always happy to <em>talk about design</em></h2>
+  <div class="ctas"><a class="btn light" href="mailto:scherry.sweeney@gmail.com">scherry.sweeney@gmail.com</a><a class="btn" href="https://linkedin.com/in/scherrysweeney">LinkedIn ↗</a><a class="btn" href="c-studio.html#work">← All work</a></div>
+  <small><span>Scherry Sweeney — Product Designer</span><span>ACT! Mobile CRM · iOS &amp; Android · 2026</span></small>
+</div></div>
+<script>
+(function () {
+  var KEY = 'act-mobile-unlocked-v2';
+  var HASH = "5a0cb6e5ed60ad1ef14e16ce156c738fa9c1db4a84df4e27d45d771567245a39";
+  var gated = document.getElementById('gated-content');
+  var gateWrap = document.getElementById('gate-wrap');
+  var form = document.getElementById('gate-form');
+  var input = document.getElementById('gate-password');
+  var err = document.getElementById('gate-error');
+
+  function toHex(buf) {
+    return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+      return ('00' + b.toString(16)).slice(-2);
+    }).join('');
+  }
+
+  function reveal() {
+    if (gated) gated.style.display = '';
+    if (gateWrap) gateWrap.style.display = 'none';
+  }
+
+  try { if (sessionStorage.getItem(KEY) === '1') reveal(); } catch (e) {}
+
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!window.crypto || !window.crypto.subtle) {
+        err.textContent = 'This browser cannot verify the password. Try a modern browser.';
+        err.style.display = 'block';
+        return;
+      }
+      window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(input.value || ''))
+        .then(function (buf) {
+          if (toHex(buf) === HASH) {
+            try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+            err.style.display = 'none';
+            reveal();
+          } else {
+            err.style.display = 'block';
+          }
+        });
+    });
+  }
+})();
+</script>
+</body></html>
