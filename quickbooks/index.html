@@ -230,9 +230,6 @@ section{padding:clamp(32px,4.4vw,58px) 0}
 :root[data-theme="light"] .lt .note::before{width:2px}
 :root[data-theme="light"] .lt .fig a{border-radius:0;background:rgba(24,18,48,.04);border:1px solid var(--line-2)}
 :root[data-theme="light"] .lt .fig img{border-radius:2px;box-shadow:0 0 0 1px rgba(24,18,48,.06)}
-/* KPI boxes: no bottom border */
-.hero .stat{border-bottom:0}
-:root[data-theme="light"] .lt .stats .stat{border-bottom:0}
 /* footer sentence on one line */
 .foot h2{max-width:none}
 
@@ -290,6 +287,16 @@ code.inline{font-family:var(--mono);font-size:.88em;color:#313570}
 /* placeholders still to fill in */
 .stat.todo .v{color:#F2C36B}
 a.go.todo{color:#9A6B12;border-bottom-color:currentColor}
+
+/* QuickBooks: tighter rhythm */
+.lt section{padding:clamp(22px,3vw,38px) 0}
+.lt section h2{margin-bottom:16px}
+.lt .lede{margin-bottom:14px}
+figure.shot,.split,.threeup,.people,.cols{margin-top:20px}
+figure.shot figcaption{margin-top:8px}
+.pull.wide-quote{margin-top:32px}
+ol.steps{margin-top:18px}
+ol.steps li{padding:14px 0}
 </style>
 </head>
 <body>
@@ -429,7 +436,7 @@ a.go.todo{color:#9A6B12;border-bottom-color:currentColor}
   </div>
 <figure class="shot"><div class="shot-hold"><iframe loading="lazy" title="key-invoice-detail.html · State 2" src="assets/mockups/01.html" data-h="954"></iframe></div><figcaption><span class="kick">Blocked</span>The blocked state. "QuickBooks refused it and created nothing" comes first; the verbatim error follows. The way out is a link into QuickBooks, because that is where the problem lives.<span class="src">key-invoice-detail.html · State 2</span></figcaption></figure>
 </div></div>
-<div class="wide" style="margin-top:4.5rem">
+<div class="wide" style="margin-top:2.4rem">
   <div class="wrap" style="padding-left:0;padding-right:0;max-width:none">
     <h3 style="font-size:1.18rem">2 · A blank screen has three completely different meanings</h3>
     <p style="max-width:68ch">An empty list can mean <strong>there is nothing to do</strong>,
@@ -448,7 +455,7 @@ a.go.todo{color:#9A6B12;border-bottom-color:currentColor}
 <figure class="shot"><div class="shot-hold"><iframe loading="lazy" title="key-to-invoice-tab.html · State 13" src="assets/mockups/04.html" data-h="954"></iframe></div><figcaption><span class="kick">Loading · neither of the above</span>Loading. Real headings, real column widths, placeholder rows — the page admits only to the part it does not know.<span class="src">key-to-invoice-tab.html · State 13</span></figcaption></figure>
   </div>
 </div>
-<div class="wide" style="margin-top:4.5rem"><div class="split flip">
+<div class="wide" style="margin-top:2.4rem"><div class="split flip">
   <div class="words">
     <h3>3 · The salesperson who must never touch an invoice</h3>
     <p>Marcus closes deals. He should never send an invoice, and he should never have to ask
@@ -461,7 +468,7 @@ a.go.todo{color:#9A6B12;border-bottom-color:currentColor}
   </div>
 <figure class="shot"><div class="shot-hold"><iframe loading="lazy" title="key-oppy-staged-banner.html · State 1" src="assets/mockups/05.html" data-h="1231"></iframe></div><figcaption><span class="kick">On the opportunity</span>What Marcus sees on the deal he just won. He does not hold the permission to send, so the banner names the state and points at the person who will act.<span class="src">key-oppy-staged-banner.html · State 1</span></figcaption></figure>
 </div></div>
-<div class="wide" style="margin-top:4.5rem"><div class="split">
+<div class="wide" style="margin-top:2.4rem"><div class="split">
   <div class="words">
     <h3>4 · A trial that shows you the value and withholds the button</h3>
     <p>On a free trial the integration connects, pulls in a year of real invoices and payments,
@@ -494,11 +501,11 @@ a.go.todo{color:#9A6B12;border-bottom-color:currentColor}
   </div>
 </div><div class="wide">
 <figure class="shot"><div class="shot-hold"><iframe loading="lazy" title="key-connect-flow.html · State 11" src="assets/mockups/07.html" data-h="905"></iframe></div><figcaption><span class="kick">Connecting</span>Setting it up. One page, four steps — what you get, what moves and on what terms, authorizing at QuickBooks, then who in your company can use it. That last step runs exactly once — the setup never reopens — so it also tells you where those permissions live afterwards, for the joiner who arrives three weeks later.<span class="src">key-connect-flow.html · State 11</span></figcaption></figure>
-</div><div class="wide" style="margin-top:3rem">
+</div><div class="wide" style="margin-top:1.6rem">
 <figure class="shot"><div class="shot-hold"><iframe loading="lazy" title="key-invoices-tab.html · State 2" src="assets/mockups/08.html" data-h="1167"></iframe></div><figcaption><span class="kick">Invoices</span>The invoice list, every payment expanded. Nine statuses, each with its own color and its own icon — because color alone fails for anyone who cannot distinguish it, and because a person scanning this column wants one thing: does this still owe me money?<span class="src">key-invoices-tab.html · State 2</span></figcaption></figure>
-</div><div class="wide" style="margin-top:3rem">
+</div><div class="wide" style="margin-top:1.6rem">
 <figure class="shot"><div class="shot-hold"><iframe loading="lazy" title="key-payments-tab.html · State 1" src="assets/mockups/09.html" data-h="1649"></iframe></div><figcaption><span class="kick">Payments</span>Payments, as a flat ledger — one row per payment, newest first. It reads this way because a single check can settle two invoices, and grouping it under both would make one payment look like two. The tab answers "what came in", and the invoice tab answers "what is owed".<span class="src">key-payments-tab.html · State 1</span></figcaption></figure>
-</div><div class="wide" style="margin-top:3rem">
+</div><div class="wide" style="margin-top:1.6rem">
 <figure class="shot"><div class="shot-hold"><iframe loading="lazy" title="key-contact-money.html · State 1" src="assets/mockups/10.html" data-h="1378"></iframe></div><figcaption><span class="kick">One customer</span>And the same money on a single customer record — everything they have ever paid, whatever it came through, next to what they still owe. This is the screen Marcus opens before he picks up the phone.<span class="src">key-contact-money.html · State 1</span></figcaption></figure>
 </div></section>
 <section><div class="wrap">
