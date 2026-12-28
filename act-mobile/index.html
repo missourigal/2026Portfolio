@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Rebuilding ACT!'s Mobile App — Scherry Sweeney</title>
+<title>Rebuilding Act!'s Mobile App — Scherry Sweeney</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;1,14..32,300;1,14..32,400;1,14..32,500;1,14..32,600&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
@@ -290,6 +290,16 @@ code.inline{font-family:var(--mono);font-size:.88em;color:#313570}
 /* placeholders still to fill in */
 .stat.todo .v{color:#F2C36B}
 a.go.todo{color:#9A6B12;border-bottom-color:currentColor}
+
+/* Act! Mobile: lists, to-confirm tags, image placeholders */
+ul.facts{margin:6px 0 22px;padding:0;list-style:none;border-top:1px solid var(--line-2);max-width:74ch}
+ul.facts li{padding:12px 0 12px 22px;border-bottom:1px solid var(--line-2);position:relative;font-size:16px;line-height:1.55;color:var(--ink-2)}
+ul.facts li::before{content:"";position:absolute;left:2px;top:21px;width:7px;height:7px;background:#313570}
+ul.facts li strong{color:var(--ink)}
+.tbc{display:inline-block;margin-left:6px;padding:2px 7px;font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8A5A00;background:rgba(242,195,107,.22);border:1px solid rgba(178,122,20,.35);vertical-align:2px}
+.ph{margin-top:24px;min-height:clamp(180px,24vw,300px);border:1px dashed rgba(24,18,48,.28);background:rgba(24,18,48,.03);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center;font-size:15px;color:var(--ink-2)}
+.ph span{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.lt .pull + .pull{margin-top:28px}
 </style>
 </head>
 <body>
@@ -299,21 +309,20 @@ a.go.todo{color:#9A6B12;border-bottom-color:currentColor}
   <div class="links"><a href="../index.html#work">Work</a><a href="../index.html#about">About</a><a href="../index.html#experience">Experience</a><a class="btn dark" href="mailto:scherry.sweeney@gmail.com">Get in touch</a></div>
 </div></nav>
 <header class="hero"><div class="wrap">
-  <span class="kicker">Design case study · ACT! Mobile CRM</span>
-  <h1>Rebuilding ACT!'s mobile app, <em>from the ground up</em></h1>
-  <p class="sub">A research-led rebuild of a struggling mobile CRM, paired with a
-  design system built to outlast the launch.</p>
+  <span class="kicker">Design case study · Act! Mobile</span>
+  <h1>Rebuilding Act!'s mobile app, <em>and readying it for what's next</em></h1>
+  <p class="sub">A research-led rebuild, two years of listening after launch, and a redesign
+  that serves two audiences from one app.</p>
   <div class="meta">
-    <span><b>UX &amp; Interaction Design</b> · Scherry Sweeney</span>
-    <span>Director of UX, ACT! (Swiftpage)</span>
-    <span>Concept → delivery, ongoing</span>
+    <span><b>Design lead · creative direction, managed a UI designer</b> · Scherry Sweeney</span>
+    <span>Director of UX, Act!</span>
+    <span>Q3 2023 → today</span>
   </div>
-
   <div class="stats">
-    <div class="stat todo"><span class="v">[X.X★]</span><span class="k">App Store rating — add current combined iOS/Android figure</span></div>
-    <div class="stat g"><span class="v">2</span><span class="k">designers on the team — myself plus one junior UI designer</span></div>
-    <div class="stat g"><span class="v">iOS + Android</span><span class="k">shipped simultaneously on both platforms</span></div>
-    <div class="stat todo"><span class="v">[X]</span><span class="k">features shipped post-launch straight from the feedback loop — add count</span></div>
+    <div class="stat g"><span class="v">+20</span><span class="k">mobile NPS, up 20 points since launch</span></div>
+    <div class="stat g"><span class="v">Jan 2024</span><span class="k">launched on iOS and Android together</span></div>
+    <div class="stat"><span class="v">2</span><span class="k">rounds of usability testing that set the MVP</span></div>
+    <div class="stat"><span class="v">5</span><span class="k">features added straight from user feedback</span></div>
   </div>
 </div></header>
 
@@ -321,36 +330,56 @@ a.go.todo{color:#9A6B12;border-bottom-color:currentColor}
 
 
 <section><div class="wrap">
-  <span class="kicker">01 · Starting with why</span>
-  <h2>Diagnose it first, then decide what to build</h2>
-  <p class="lede">ACT!'s existing mobile app was underperforming, but rather than assume we
-  knew why, I ran a research shareout to diagnose the actual causes.</p>
+  <span class="kicker">01 · Fix or rebuild</span>
+  <h2>Fix the old app, or build a new one?</h2>
+  <p class="lede">Act! already had a mobile app. It covered the basics: contacts, calendar,
+  activities. The question in 2023 wasn't whether to have an app. It was whether patching the
+  old one would ever be enough.</p>
+  <p>I ran the research to find out:</p>
+  <ul class="facts">
+    <li><strong>Competitive analysis.</strong> Rivals' mobile CRMs led on offline access, speed
+    and mobile-first design. Act! led on one thing: proximity search for reps in the field.
+    <span class="tbc">To confirm</span></li>
+    <li><strong>5 user interviews.</strong> Our users are owners and reps at small businesses,
+    often away from a desk. They update a deal between meetings, work with patchy signal, plan
+    a sales route, and capture leads at events. <span class="tbc">To confirm</span></li>
+    <li><strong>Developer interviews.</strong> The old app ran on an outdated framework that
+    was slow and hard to change. It couldn't ship one package for both iOS and Android, and it
+    wasn't built to change themes or support modern mobile use cases.</li>
+    <li><strong>Feedback on the existing app.</strong> What users were already telling us,
+    in reviews and support. <span class="tbc">Top complaints to add</span></li>
+  </ul>
+  <p>I laid out the case on both sides. A new native app costs more to build and maintain,
+  and it risks overlap with the old one. Patching would cost less, but the foundation couldn't
+  get faster, couldn't serve both platforms from one codebase, and couldn't take on a new look.
+  <strong>The research made the call:</strong> build a new app on a modern, cross-platform
+  foundation, focused on what people actually do on the go.</p>
+  <div class="ph"><span>Image to come</span>The old app beside an early concept of the new one</div>
+</div></section>
 
-  <p>That research became the case I brought to leadership: the right move wasn't another
-  round of patches on a weak foundation. It was a rebuild. Getting that decision right
-  mattered more than any single screen that followed — a rebuild is expensive to reverse,
-  so the research had to hold up.</p>
-
-  <p>I interviewed 5 existing mobile users to ground the rebuild in real behavior, then
-  validated direction through wireframes and a clickable prototype before committing to
-  build. <strong>Two decisions came directly out of that testing:</strong> bottom navigation
-  over a side slide-out menu, once testing showed it was faster for one-handed, on-the-go
-  use; and pulling proximity search — nearby-contact lookup — into the MVP itself, after
-  testing showed it was the single feature most likely to drive adoption.</p>
-
-  <a class="go todo" href="#">[ Add link: wireframes &amp; prototype, Figma ]</a>
-
-  <p class="lede" style="margin-top:2.4rem">The rest of this case study covers what came out
-  of that: the shipped screens, the token-based design system built alongside them, why that
-  system speeds up both engineering and our AI-driven workflow, and the post-launch feedback
-  loop that has been setting the roadmap for the year since.</p>
+<section><div class="wrap">
+  <span class="kicker">02 · Finding the direction</span>
+  <h2>Test small, launch smaller</h2>
+  <p class="lede">I explored design directions, then tested them as clickable prototypes and
+  in interviews: two rounds of usability testing with 5–7 people each.</p>
+  <p>Testing changed the plan in four ways:</p>
+  <ul class="facts">
+    <li><strong>Bottom navigation over a side menu.</strong> It was faster one-handed, on the move.</li>
+    <li><strong>Proximity search in the MVP.</strong> It was the feature most likely to bring people in.</li>
+    <li><strong>Launch with just contacts and calendar.</strong> That was enough to be useful on
+    day one, and it shipped months sooner.</li>
+    <li><strong>Set the order of what came next.</strong> Opportunities first, then groups and
+    companies as fast follows.</li>
+  </ul>
+  <div class="ph"><span>Image to come</span>Prototype screens from the usability sessions</div>
 </div></section>
 
 <section><div class="wrap" id="gate-wrap">
   <div class="note" style="max-width:none">
     <span class="lbl">Full case study — password protected</span>
-    <p style="margin-bottom:1rem">The screens, the design system and the post-launch detail
-    are gated, in keeping with the rest of this portfolio. If you have the password, enter it
+    <p style="margin-bottom:1rem">The rest of this case study covers the build, the design
+    system, two years of feedback-driven releases, and the redesign now in progress. It's gated
+    because it includes unreleased Act! product work. If you have the password, enter it
     below — otherwise, get in touch and I'll share it.</p>
     <form id="gate-form" autocomplete="off" style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
       <input type="password" id="gate-password" placeholder="Password" style="font:inherit;padding:.55rem .8rem;border:1px solid var(--ink-3);border-radius:6px;min-width:220px;background:var(--card);color:inherit">
@@ -361,50 +390,12 @@ a.go.todo{color:#9A6B12;border-bottom-color:currentColor}
 </div></section>
 
 <div id="gated-content" style="display:none">
-
 <section><div class="wrap">
-  <span class="kicker">02 · The work</span>
-  <h2>Owning it end to end</h2>
-  <p class="lede">Research, information architecture, interaction design and visual design —
-  then working alongside engineering through implementation.</p>
-
-  <p>Contact lists and detail views, filtering and proximity search, calendar and
-  opportunities, activities, notes, and the secondary-contacts work now underway. No
-  hand-off gaps, and no version of the product that existed only as a spec.</p>
-
-  <div class="phones">
-    <figure>
-      <img src="assets/contact-list.png" alt="ACT! mobile contact list, alphabetized with quick-action icons for message, email, call, and location">
-      <figcaption>Contact list</figcaption>
-    </figure>
-    <figure>
-      <img src="assets/contact-detail.png" alt="ACT! mobile contact detail screen showing contact info, tags, and activity history">
-      <figcaption>Contact detail</figcaption>
-    </figure>
-    <figure>
-      <img src="assets/proximity-search.png" alt="ACT! mobile proximity search map showing nearby contacts within a set radius">
-      <figcaption>Proximity search</figcaption>
-    </figure>
-    <figure>
-      <img src="assets/opportunities.png" alt="ACT! mobile Opportunities summary screen showing open count, forecasted value, and won-vs-lost rate">
-      <figcaption>Opportunities</figcaption>
-    </figure>
-    <figure>
-      <img src="assets/calendar.png" alt="ACT! mobile monthly calendar view with color-coded appointments and calls">
-      <figcaption>Calendar</figcaption>
-    </figure>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <span class="kicker">03 · The system</span>
-  <h2>A system, not a one-off</h2>
-  <p class="lede">Rather than design the app as an isolated project, I built a token-based
-  design system alongside it, documented down to the CSS custom property.</p>
-
-  <p>Every color, spacing value and type size traces back to a primitive token, mapped
-  through a semantic layer into what engineers actually reference in code.</p>
-
+  <span class="kicker">03 · Leading the build</span>
+  <h2>Creative direction, and a system built to last</h2>
+  <p class="lede">I led the visual design with a junior UI designer I manage. I owned the
+  creative direction, and we designed the screens and components together.</p>
+  <p>From the start, we built the app on a token-based design system, documented down to the code.</p>
   <div class="tokens">
     <div class="token">
       <span class="step">Primitive</span>
@@ -414,94 +405,121 @@ a.go.todo{color:#9A6B12;border-bottom-color:currentColor}
     <div class="token">
       <span class="step">Semantic</span>
       <code>--ion-color-primary</code>
-      <p>Mapped to a purpose — CTAs, active states, links — so intent survives a future palette change.</p>
+      <p>Mapped to a purpose — buttons, active states, links — so intent survives a palette change.</p>
     </div>
     <div class="token">
       <span class="step">Component</span>
       <code>ion-button</code>
-      <p>What engineers reference directly, on a component library built on Ionic.</p>
+      <p>What engineers use directly, on a component library built on Ionic.</p>
     </div>
   </div>
-
   <p style="margin-top:1.8rem">The same discipline runs through spacing (a 4px grid, from
-  <code class="inline">--space-0</code> to <code class="inline">--space-9</code>), type
-  scale, radii and elevation — plus parallel token sets for light and dark mode. That
-  structure means the system doesn't just describe how the app looked at launch; it's the
-  foundation product and engineering keep building on as the app grows.</p>
-
-  <p>The system lives as a fully documented Figma library alongside the code tokens —
-  components, states and usage guidance that designers, engineers and AI tools can all
-  reference the same way.</p>
-
-  <a class="go todo" href="#">[ Add link: mobile design system, Figma ]</a>
+  <code class="inline">--space-0</code> to <code class="inline">--space-9</code>), type,
+  radius and elevation, with parallel sets for light and dark mode. It also gives our
+  AI-agent workflow (BMAD) the same structure to build against, so AI-generated work matches
+  the system from the first pass. <strong>That choice pays off in section 05.</strong></p>
+  <div class="phones">
+    <figure>
+      <img src="assets/contact-list.png" alt="Act! Mobile contact list, alphabetized with quick-action icons for message, email, call, and location">
+      <figcaption>Contact list</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/contact-detail.png" alt="Act! Mobile contact detail screen showing contact info, tags, and activity history">
+      <figcaption>Contact detail</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/proximity-search.png" alt="Act! Mobile proximity search map showing nearby contacts within a set radius">
+      <figcaption>Proximity search</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/opportunities.png" alt="Act! Mobile Opportunities summary showing open count, forecasted value, and won-vs-lost rate">
+      <figcaption>Opportunities</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/calendar.png" alt="Act! Mobile monthly calendar view with color-coded appointments and calls">
+      <figcaption>Calendar</figcaption>
+    </figure>
+  </div>
 </div></section>
 
 <section><div class="wrap">
-  <span class="kicker">04 · Why it matters</span>
-  <h2>The system pays off twice</h2>
-  <p class="lede">A documented, token-based system speeds up development whether a human or
-  an AI agent is doing the building.</p>
-
-  <p>Engineers get one source of truth instead of guessing at a color or spacing value.
-  Our AI-driven BMAD workflow gets the same structure to generate and stress-test concepts
-  against, so what it produces already matches the system instead of needing to be
-  reconciled with it afterwards.</p>
-
-  <p>In practice that means less rework in both directions: fewer "which version is
-  correct" conversations with engineering, and less cleanup after an AI-generated first
-  pass. <strong>The system is the reason both loops move faster</strong>, not just the AI
-  workflow on its own.</p>
-</div></section>
-
-<section><div class="wrap">
-  <span class="kicker">05 · After launch</span>
-  <h2>What changed for users</h2>
-  <p class="lede">Reviews consistently cite fast performance, ease of use and synchronized
-  contacts between the cloud app and phone — with proximity search and on-the-go contact
-  retrieval called out as standouts.</p>
-
-  <p>But the deeper pattern is what happens after launch. The app has a built-in feedback
-  mechanism, and it directly drives the roadmap. Proximity search filtering and a
-  business-card scanner both shipped this way. None of it was on the original launch plan;
-  users asked, and we built.</p>
-
+  <span class="kicker">04 · Launch and listen</span>
+  <h2>Two years of letting users set the order</h2>
+  <p class="lede">The app launched on iOS and Android together in January 2024. Since then,
+  NPS scores and in-app feedback have decided what we build next.</p>
+  <p>Every addition earned its place:</p>
+  <ul class="facts">
+    <li>Opportunities, groups and companies, the fast follows testing had already ranked</li>
+    <li>Proximity search filters</li>
+    <li>A business-card scanner, for capturing a lead at an event</li>
+    <li>Layout Designer, so teams can reorder, add or remove fields on their own contact form</li>
+    <li>Importing contacts from the phone's address book</li>
+    <li>Secondary contacts, the feature reviewers asked for most</li>
+  </ul>
+  <p><strong>Mobile NPS rose 20 points, to +20.</strong></p>
   <blockquote class="pull">
     <p>"Excellent program. Works like one expects with today's technology. Been using ACT
     since 1998 and dreaming of a way to have synchronized contacts on my cell... This one
     does it."</p>
     <cite>App Store review</cite>
   </blockquote>
-
-  <p>That appetite for a fully synced experience pointed to the next step: importing
-  contacts directly from a phone's native address book into ACT!, instead of manual
-  re-entry.</p>
-
-  <div class="split">
-    <img src="assets/layout-designer.png" alt="ACT! mobile Layout Designer screen, letting users reorder and customize fields on their contact form">
-    <div class="words">
-      <span class="kick">Layout Designer</span>
-      <p>Users reorder, remove or add fields on their own contact form, drag-and-drop, right
-      from the app — built after user testing surfaced how differently teams actually work.</p>
-    </div>
-  </div>
-
-  <div class="note amber">
-    <span class="lbl">To add</span>
-    <p>The specific feedback item(s) or quote that drove Layout Designer, so it ties to its
-    evidence the same way the quotes above and below do.</p>
-  </div>
-
   <blockquote class="pull">
     <p>"Fast as a cat. Only thing missing is secondary contacts. If that is added it will
-    turn a four star into a five star... Otherwise, nice job."</p>
-    <cite>App Store review · 4 stars</cite>
+    turn a four star into a five star."</p>
+    <cite>App Store review · secondary contacts has since shipped</cite>
   </blockquote>
-
-  <p>That gap is closing: secondary contacts is currently in development, the next feature
-  moving through the same feedback-driven pipeline. It isn't a one-off fix; it's the system
-  working as designed.</p>
+  <div class="split">
+    <img src="assets/layout-designer.png" alt="Act! Mobile Layout Designer, where users drag fields to reorder, add or remove them on a contact form">
+    <div>
+      <h3>Layout Designer</h3>
+      <p>Teams work differently, so the contact form shouldn't be fixed. Users reorder, remove
+      or add fields by drag and drop, right from the app.</p>
+    </div>
+  </div>
+  <div class="ph"><span>Image to come</span>Business-card scanner and secondary contacts</div>
 </div></section>
 
+<section><div class="wrap">
+  <span class="kicker">05 · What's next</span>
+  <h2>One app, two audiences</h2>
+  <p class="lede">Act! is building a new web app: a fully rethought interface, free of legacy
+  habits, with a chat-style AI assistant that helps with CRM tasks and customer
+  relationships.</p>
+  <p>Mobile has to be ready on the day it launches. But not every customer will move to the
+  new product, and the people who stay deserve an app that feels modern too. So I'm
+  redesigning the mobile app as <strong>one app with two looks</strong>.</p>
+  <div class="cols two">
+    <div>
+      <span class="day">The look</span>
+      <h3>Tokens carry the look</h3>
+      <p>People on the new product get its look and feel. People who stay get a modernized
+      version of what they know. It's the same code, with a different theme.</p>
+    </div>
+    <div>
+      <span class="day">The features</span>
+      <h3>Entitlements carry the features</h3>
+      <p>The AI assistant appears only for the new product. Nobody sees a feature they
+      don't have.</p>
+    </div>
+  </div>
+  <p style="margin-top:1.8rem">The old app couldn't change themes at all. The token system
+  we built in 2023 is what makes this possible: <strong>a redesign that once would have meant
+  a second app is now a second theme.</strong></p>
+  <p><strong>Status:</strong> final designs and the new token set are done. Build hasn't started.</p>
+  <div class="ph"><span>Image to come</span>The same screen in both looks</div>
+  <div class="ph"><span>Image to come</span>The AI chat assistant helping with a task</div>
+  <div class="ph"><span>Image to come</span>How tokens and entitlements shape each audience's app</div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="kicker">06 · What I'd take forward</span>
+  <h2>Three things this project taught me</h2>
+  <ol class="steps">
+    <li><span class="n">01</span><span class="b"><b>Make the rebuild case with both sides on the table</b><span>Leadership trusted the recommendation because the costs were in it too.</span></span></li>
+    <li><span class="n">02</span><span class="b"><b>Ship smaller, then let users set the order</b><span>Launching with two features and listening beat guessing at ten.</span></span></li>
+    <li><span class="n">03</span><span class="b"><b>A design system is a strategy, not a style guide</b><span>Tokens chosen for a 2023 launch are what let one app serve two products in 2026.</span></span></li>
+  </ol>
+</div></section>
 </div><!-- /gated-content -->
 
 </div><!-- /lt -->
@@ -509,7 +527,7 @@ a.go.todo{color:#9A6B12;border-bottom-color:currentColor}
   <span class="kicker">Get in touch</span>
   <h2>Always happy to <em>talk about design</em></h2>
   <div class="ctas"><a class="btn light" href="mailto:scherry.sweeney@gmail.com">scherry.sweeney@gmail.com</a><a class="btn" href="https://linkedin.com/in/scherrysweeney">LinkedIn ↗</a><a class="btn" href="../index.html#work">← All work</a></div>
-  <small><span>Scherry Sweeney — Director of UX</span><span>ACT! Mobile CRM · iOS &amp; Android · 2026</span></small>
+  <small><span>Scherry Sweeney — Director of UX</span><span>Act! Mobile · iOS &amp; Android · 2023 → today</span></small>
 </div></div>
 <script>
 (function () {
