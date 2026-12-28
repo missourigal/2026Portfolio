@@ -221,6 +221,15 @@ section{padding:clamp(32px,4.4vw,58px) 0}
 .hero .stat .v{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff;width:max-content;max-width:100%}
 /* numbers in plain ink */
 .pr .n,.lt .pr .n,ol.steps .n{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink);font-style:italic;letter-spacing:-.03em}
+
+/* ---- Editorial line work: square frames and ruled grids, no rounded cards ---- */
+.hero .stat{border-radius:0;background:rgba(255,255,255,.035);backdrop-filter:none;-webkit-backdrop-filter:none}
+:root[data-theme="light"] .lt .stats,:root[data-theme="light"] .lt .cols,:root[data-theme="light"] .lt .cells{gap:0;border-top:1px solid var(--line-2);border-left:1px solid var(--line-2)}
+:root[data-theme="light"] .lt .stat,:root[data-theme="light"] .lt .cols>div,:root[data-theme="light"] .lt .cell{border:0;border-radius:0;background:transparent;border-right:1px solid var(--line-2);border-bottom:1px solid var(--line-2);backdrop-filter:none;-webkit-backdrop-filter:none}
+:root[data-theme="light"] .lt .note{border:0;border-radius:0;background:rgba(24,18,48,.04);padding:20px 24px 20px 26px;backdrop-filter:none;-webkit-backdrop-filter:none}
+:root[data-theme="light"] .lt .note::before{width:2px}
+:root[data-theme="light"] .lt .fig a{border-radius:0;background:rgba(24,18,48,.04);border:1px solid var(--line-2)}
+:root[data-theme="light"] .lt .fig img{border-radius:2px;box-shadow:0 0 0 1px rgba(24,18,48,.06)}
 </style>
 </head>
 <body>
@@ -556,7 +565,7 @@ section{padding:clamp(32px,4.4vw,58px) 0}
   <span class="kicker">Get in touch</span>
   <h2>Always happy to <em>talk about design</em></h2>
   <div class="ctas"><a class="btn light" href="mailto:scherry.sweeney@gmail.com">scherry.sweeney@gmail.com</a><a class="btn" href="https://linkedin.com/in/scherrysweeney">LinkedIn ↗</a><a class="btn" href="../index.html#work">← All work</a></div>
-  <small><span>Scherry Sweeney — Product Designer</span><span>FlightPulse® Preflight · GE Aviation · 2019–2020</span></small>
+  <small><span>Scherry Sweeney — Director of UX</span><span>FlightPulse® Preflight · GE Aviation · 2019–2020</span></small>
 </div></div>
 <script>
 (function () {
