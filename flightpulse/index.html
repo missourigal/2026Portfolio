@@ -235,9 +235,13 @@ section{padding:clamp(32px,4.4vw,58px) 0}
 :root[data-theme="light"] .lt section:has(#gate-wrap){margin-top:-30px}
 /* footer sentence on one line */
 .foot h2{max-width:none}
+
+/* FlightPulse: one reading column for headings, text, notes and quotes; grids and images stay full width */
+.fp .lt .wrap > :is(h2,h3,p,.note,blockquote.pull,ol.steps){max-width:760px}
+.fp .lt blockquote.pull p{max-width:760px!important}
 </style>
 </head>
-<body>
+<body class="fp">
 
 <div class="sky" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><i class="s5"></i><i class="s7"></i><i class="s8"></i><i class="s6"></i></div>
 <nav><div class="wrap"><a class="logo" href="../index.html">Scherry Sweeney</a>
