@@ -238,7 +238,7 @@ section{padding:clamp(32px,4.4vw,58px) 0}
 .foot h2{max-width:none}
 
 /* All case studies: one reading column for headings, text, notes and quotes; grids and images stay full width */
-.lt .wrap > :is(h2,h3,p,.note,blockquote.pull,ol.steps,ul.facts){max-width:760px}
+.lt :is(.wrap,.wide) > :is(h2,h3,p,.note,blockquote.pull,ol.steps,ul.facts){max-width:760px}
 .lt blockquote.pull p{max-width:760px!important}
 /* FlightPulse: text runs to the middle of the last header KPI card (4 cards, 12px gaps) */
 .fp .lt .wrap > :is(h2,h3,p,.note,blockquote.pull,ol.steps,ul.facts){max-width:calc(87.5% + 4.5px)}
@@ -249,7 +249,8 @@ section{padding:clamp(32px,4.4vw,58px) 0}
 .fp .lt h2{text-wrap:pretty}
 
 /* ---- components from the QuickBooks and Act! Mobile case studies ---- */
-.wide{max-width:1480px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
+.wide{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
+.wide .wrap{padding:0;max-width:none}
 figure{margin:0}
 figure.shot{margin:28px 0 0;min-width:0}
 .shot-hold{position:relative;width:100%;overflow:hidden;border:1px solid var(--line-2);border-radius:0;background:#fff}
