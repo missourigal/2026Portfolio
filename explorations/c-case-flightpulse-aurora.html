@@ -248,13 +248,13 @@ section{padding:clamp(32px,4.4vw,58px) 0}
 /* FlightPulse: headlines fill the text column instead of balancing into two short lines */
 .fp .lt h2{text-wrap:pretty}
 
-/* ===== aurora exploration ===== */
-.sky .s1,.sky .s6{display:none}
-.hero{position:relative}
-.hero::after{content:"";position:absolute;left:0;right:0;top:-120px;bottom:0;z-index:-1;pointer-events:none;background:url(img/aurora-bg.jpg) center bottom/cover no-repeat,#050508}
-nav{background:rgba(6,6,10,.35)}
-#contact,.foot{position:relative;background:url(img/aurora-bg.jpg) center bottom/cover no-repeat,#050508!important}
-#contact footer,.foot small,.hero .meta,.hero .meta *{color:rgba(255,255,255,.74)!important}
+/* ===== aurora exploration: the live site's dark header and footer, with a pink spotlight beside each indigo one ===== */
+:root[data-theme="light"] body>.sky i.s2,:root[data-theme="light"] body>.sky i.s5,.sky .s2,.sky .s5{display:block!important}
+/* header: indigo spotlight top right (as live) + a pink one the same size, just left of it */
+.sky .s2{top:-410px;left:auto;right:16%;width:72vw;max-width:1040px;aspect-ratio:1;background:radial-gradient(closest-side,rgba(176,64,200,.62),rgba(128,48,168,.28) 55%,transparent)}
+/* footer: indigo spotlight (as live) + a pink one the same size beside it */
+.sky .s5{top:auto;bottom:-430px;right:-18%;width:72vw;max-width:1040px;aspect-ratio:1;background:radial-gradient(closest-side,rgba(176,64,200,.6),rgba(128,48,168,.26) 55%,transparent)}
+.sky .s6{left:-12%;width:72vw;max-width:1040px}
 /* name and dots in the aurora colors */
 .logo{background:linear-gradient(95deg,#C26AD8 0%,#A057CF 38%,#8F97E6 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
 .kick::before,.kicker::before,:root[data-theme="light"] .lt .kick::before,:root[data-theme="light"] .lt .kicker::before{background:linear-gradient(95deg,#C26AD8 0%,#A057CF 38%,#8F97E6 100%)!important}
