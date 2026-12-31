@@ -256,6 +256,19 @@ footer{padding:28px 0 40px}
 .hero .stat .v{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff;width:max-content;max-width:100%}
 /* numbers in plain ink */
 .pr .n,.lt .pr .n,ol.steps .n{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink);font-style:italic;letter-spacing:-.03em}
+
+/* ===== aurora exploration: the live site's dark header and footer, with a pink spotlight beside each indigo one ===== */
+:root[data-theme="light"] body>.sky i.s2,:root[data-theme="light"] body>.sky i.s5,.sky .s2,.sky .s5{display:block!important}
+/* header: indigo spotlight top right (as live) + a pink one the same size, just left of it */
+.sky .s2{top:-410px;left:auto;right:16%;width:72vw;max-width:1040px;aspect-ratio:1;background:radial-gradient(closest-side,rgba(176,64,200,.62),rgba(128,48,168,.28) 55%,transparent)}
+/* footer: indigo spotlight (as live) + a pink one the same size beside it */
+.sky .s5{top:auto;bottom:-430px;right:20%;width:52vw;max-width:760px;aspect-ratio:1;background:radial-gradient(closest-side,rgba(186,68,210,.8),rgba(140,52,180,.36) 55%,transparent)}
+.sky .s6{left:-12%;width:72vw;max-width:1040px}
+/* name and dots in the aurora colors */
+.logo{filter:drop-shadow(0 1px 0 rgba(255,255,255,.14)) drop-shadow(0 1px 1.5px rgba(0,0,0,.7)) drop-shadow(0 4px 12px rgba(0,0,0,.5))}
+.logo{background:linear-gradient(95deg,#B040C8 0%,#8A4BC8 45%,#5860C8 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.kick::before,.kicker::before,:root[data-theme="light"] .lt .kick::before,:root[data-theme="light"] .lt .kicker::before{background:linear-gradient(95deg,#B040C8 0%,#8A4BC8 45%,#5860C8 100%)!important}
+:root[data-theme="light"] .lt .note::before,:root[data-theme="light"] .lt .note.amber::before{background:linear-gradient(180deg,#B040C8,#5860C8)!important}
 </style>
 </head>
 <body>
@@ -343,7 +356,7 @@ footer{padding:28px 0 40px}
   <h2>Always happy to <em>talk about design</em></h2>
   <p class="lede">Questions about any of the work above, a password for the full case studies, or just a conversation about design systems and where this craft is heading — my inbox is open.</p>
   <div class="ctas"><a class="btn light" href="mailto:scherry.sweeney@gmail.com">scherry.sweeney@gmail.com</a><a class="btn" href="https://linkedin.com/in/scherrysweeney">LinkedIn ↗</a></div>
-</div></div></section>
-
+</div></div>
 <div class="wrap"><footer><span>Scherry Sweeney — Director of UX</span><span>15+ years B2B SaaS · Philadelphia</span></footer></div>
+</section>
 </body></html>
